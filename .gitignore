@@ -1,0 +1,22 @@
+# Build outputs
+**/bin/
+**/obj/
+**/dist/
+**/out/
+**/packages/
+VTARCH.BlockStudio.bundle/Contents/*.pdb
+VTARCH.BlockStudio.bundle/Contents/*.deps.json
+
+# Tools & local caches
+*.user
+*.suo
+*.cache
+*.log
+*.bak
+*.tmp
+*.rar
+*.zip
+.vs/
+.vscode/
+Thumbs.db
+Desktop.ini

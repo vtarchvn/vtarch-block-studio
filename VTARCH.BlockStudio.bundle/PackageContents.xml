@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ApplicationPackage SchemaVersion="1.0"
+                    AutodeskProduct="AutoCAD"
+                    Name="VTARCH Block Studio"
+                    Description="VTARCH Block Studio v5.9 (3 Bo mau Studio TrueColor, Xuat Anh 4K/5K/8K, In nhanh PDF A3/A4, INPRO Layout, Do m2 + Dai x Rong)"
+                    AppVersion="5.9.0"
+                    Author="VTARCH"
+                    ProductCode="{7E4C87D0-16BE-42D7-D8FF-360E4BDE7123}">
+  <CompanyDetails Name="VTARCH" />
+  <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R25.0" SeriesMax="R26.9" />
+  <Components Description="VTARCH Block Studio v5.9 .NET 8 Plugin">
+    <ComponentEntry AppName="VTARCH.BlockStudio"
+                    Version="5.9.0"
+                    ModuleName="./Contents/VTARCH.BlockStudio.v59.dll"
+                    AppDescription="VTARCH Block Studio v5.9 Architectural Drafting &amp; Quick PDF/Image Suite"
+                    LoadOnAutoCADStartup="True">
+      <Commands GroupName="VTARCH_STUDIO">
+        <Command Local="VTSTUDIO" Global="VTSTUDIO" />
+        <Command Local="VT_EXEC" Global="VT_EXEC" />
+        <Command Local="VTSTUDIO42" Global="VTSTUDIO42" />
+        <Command Local="VTRIBBON" Global="VTRIBBON" />
+        <Command Local="VTCLEAN" Global="VTCLEAN" />
+        <Command Local="VTFLIPLR" Global="VTFLIPLR" />
+        <Command Local="VTFLIPIO" Global="VTFLIPIO" />
+        <Command Local="VTBASEPT" Global="VTBASEPT" />
+        <Command Local="VTDIM3" Global="VTDIM3" />
+        <Command Local="VTROOM" Global="VTROOM" />
+        <Command Local="VTAREA_PT" Global="VTAREA_PT" />
+        <Command Local="VTAREA_PL" Global="VTAREA_PL" />
+        <Command Local="VTSCHED" Global="VTSCHED" />
+        <Command Local="VTPLOT" Global="VTPLOT" />
+        <Command Local="VTIMG" Global="VTIMG" />
+        <Command Local="VTPLOTSET" Global="VTPLOTSET" />
+        <Command Local="INPRO" Global="INPRO" />
+        <Command Local="SETKTSEQ" Global="SETKTSEQ" />
+        <Command Local="RESETPRO" Global="RESETPRO" />
+      </Commands>
+    </ComponentEntry>
+  </Components>
+</ApplicationPackage>

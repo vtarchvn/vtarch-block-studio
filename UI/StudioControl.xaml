@@ -1,0 +1,856 @@
+<UserControl x:Class="VTARCH.BlockStudio.UI.StudioControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#181B1E"
+             Foreground="#E5E7EB"
+             FontFamily="Segoe UI"
+             FontSize="12">
+
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="BgDark" Color="#181B1E"/>
+        <SolidColorBrush x:Key="BgCard" Color="#21252B"/>
+        <SolidColorBrush x:Key="BgInput" Color="#14171A"/>
+        <SolidColorBrush x:Key="BorderSubtle" Color="#30363D"/>
+        <SolidColorBrush x:Key="AccentGold" Color="#B4A07D"/>
+        <SolidColorBrush x:Key="AccentGoldHover" Color="#C9B694"/>
+        <SolidColorBrush x:Key="TextMain" Color="#E5E7EB"/>
+        <SolidColorBrush x:Key="TextMuted" Color="#9CA3AF"/>
+
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="SectionLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource AccentGold}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="10.5"/>
+            <Setter Property="Margin" Value="0,6,0,3"/>
+        </Style>
+
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource TextMuted}"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="{StaticResource BgInput}"/>
+            <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderSubtle}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="6,3"/>
+            <Setter Property="CaretBrush" Value="{StaticResource AccentGold}"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Background" Value="#252A31"/>
+            <Setter Property="Foreground" Value="#181B1E"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderSubtle}"/>
+            <Setter Property="Padding" Value="6,2"/>
+            <Setter Property="Height" Value="25"/>
+            <Style.Resources>
+                <Style TargetType="TextBlock">
+                    <Setter Property="Foreground" Value="#181B1E"/>
+                </Style>
+            </Style.Resources>
+        </Style>
+
+        <Style TargetType="ComboBoxItem">
+            <Setter Property="Background" Value="#1E2228"/>
+            <Setter Property="Foreground" Value="#F3F4F6"/>
+            <Setter Property="Padding" Value="8,5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter>
+                                <ContentPresenter.Resources>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ComboBoxItem}}"/>
+                                    </Style>
+                                </ContentPresenter.Resources>
+                            </ContentPresenter>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#B4A07D"/>
+                                <Setter Property="Foreground" Value="#14171A"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#30363D"/>
+                                <Setter Property="Foreground" Value="#F3F4F6"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="ListBoxItem">
+            <Setter Property="Foreground" Value="#E5E7EB"/>
+            <Setter Property="Padding" Value="6,4"/>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#B4A07D"/>
+                    <Setter Property="Foreground" Value="#14171A"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,2,10,2"/>
+        </Style>
+
+        <Style x:Key="PrimaryBtn" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource AccentGold}"/>
+            <Setter Property="Foreground" Value="#14171A"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="5" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="{StaticResource AccentGoldHover}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryBtn" TargetType="Button">
+            <Setter Property="Background" Value="#2A3038"/>
+            <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderSubtle}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="7,5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="5" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#363E48"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="TabControl">
+            <Setter Property="Background" Value="{StaticResource BgDark}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+
+        <Style TargetType="TabItem">
+            <Setter Property="Foreground" Value="{StaticResource TextMuted}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Padding" Value="7,6"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border x:Name="bd" Background="#1D2126" BorderBrush="#30363D" BorderThickness="0,0,0,2" Padding="{TemplateBinding Padding}" Margin="0,0,2,0" CornerRadius="4,4,0,0">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" ContentSource="Header"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#252A31"/>
+                                <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource AccentGold}"/>
+                                <Setter Property="Foreground" Value="{StaticResource AccentGold}"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#252A31"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition x:Name="PreviewRow" Height="190"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- HEADER -->
+        <Grid Grid.Row="0" Margin="0,0,0,6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Border Width="8" Height="8" CornerRadius="4" Background="{StaticResource AccentGold}" Margin="0,0,7,0"/>
+                <TextBlock Text="VTARCH BLOCK STUDIO v5.9" FontWeight="Bold" FontSize="13" Foreground="#F3F4F6"/>
+            </StackPanel>
+            <TextBlock Grid.Column="1" Text="0 Layer rác • Dynamic gốc" FontSize="10.5" Foreground="{StaticResource TextMuted}"/>
+        </Grid>
+
+        <!-- LIVE 2D PREVIEW CANVAS (auto-hides on Library tab so Visual Grid is full height!) -->
+        <Border x:Name="PreviewPanel" Grid.Row="1" Background="#14171A" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="6" Margin="0,0,0,7" ClipToBounds="True">
+            <Grid>
+                <Canvas x:Name="PreviewCanvas" Background="Transparent" SizeChanged="PreviewCanvas_SizeChanged"/>
+                <TextBlock x:Name="PreviewTitleText" Text="XEM TRƯỚC 2D" FontSize="10" FontWeight="SemiBold" Foreground="#9CA3AF" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="8,5"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="8,4">
+                    <Ellipse Width="6" Height="6" Fill="#EF4444" Margin="0,0,4,0"/>
+                    <TextBlock Text="Điểm gốc (0,0)" FontSize="10" Foreground="#9CA3AF"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- 5 TABS -->
+        <TabControl x:Name="MainTabs" Grid.Row="2" SelectionChanged="MainTabs_SelectionChanged">
+
+            <!-- TAB 1: CUA & CUA SO -->
+            <TabItem Header="Cửa &amp; CS">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,4,2,0">
+                    <StackPanel>
+                        <TextBlock Text="MẪU HAY DÙNG (PRESET)" Style="{StaticResource SectionLabel}"/>
+                        <Grid Margin="0,0,0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="5"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <ComboBox x:Name="DoorPresetBox" SelectionChanged="DoorPresetBox_SelectionChanged"/>
+                            <Button Grid.Column="2" Content="+ Lưu mẫu" Style="{StaticResource SecondaryBtn}" Padding="8,3" Click="BtnSavePreset_Click"/>
+                        </Grid>
+
+                        <TextBlock Text="THÔNG SỐ CƠ BẢN" Style="{StaticResource SectionLabel}"/>
+                        <Border Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="6" Padding="9,7">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="78"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="72"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="28"/>
+                                    <RowDefinition Height="28"/>
+                                    <RowDefinition Height="28"/>
+                                    <RowDefinition Height="28"/>
+                                    <RowDefinition Height="28"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="Loại" Style="{StaticResource FieldLabel}"/>
+                                <ComboBox x:Name="DoorKindBox" Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="4" SelectionChanged="DoorParamChanged">
+                                    <ComboBoxItem Content="Cửa đi 1 cánh (Căn hộ / PN / WC)" IsSelected="True"/>
+                                    <ComboBoxItem Content="Cửa đi 2 cánh (Cửa chính / Sảnh)"/>
+                                    <ComboBoxItem Content="Cửa lùa 2 cánh (Ban công / Sân)"/>
+                                    <ComboBoxItem Content="Cửa sổ 2 cánh"/>
+                                    <ComboBoxItem Content="Cửa sổ 4 cánh"/>
+                                    <ComboBoxItem Content="Vách kính cố định"/>
+                                    <ComboBoxItem Content="Cửa lùa 1 cánh (Vách kính PN / WC)"/>
+                                    <ComboBoxItem Content="Cửa cuốn (Gara / Mặt tiền)"/>
+                                </ComboBox>
+
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="Rộng (mm)" Style="{StaticResource FieldLabel}"/>
+                                <TextBox x:Name="DoorWidthBox" Grid.Row="1" Grid.Column="1" Text="900" TextChanged="DoorParamChanged"/>
+                                <TextBlock Grid.Row="1" Grid.Column="3" Text="Cao (mm)" Style="{StaticResource FieldLabel}"/>
+                                <TextBox x:Name="DoorHeightBox" Grid.Row="1" Grid.Column="4" Text="2200" TextChanged="DoorParamChanged"/>
+
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="Dày tường" Style="{StaticResource FieldLabel}"/>
+                                <TextBox x:Name="DoorWallBox" Grid.Row="2" Grid.Column="1" Text="110" TextChanged="DoorParamChanged"/>
+                                <TextBlock Grid.Row="2" Grid.Column="3" Text="Khuôn" Style="{StaticResource FieldLabel}"/>
+                                <TextBox x:Name="DoorFrameBox" Grid.Row="2" Grid.Column="4" Text="50" TextChanged="DoorParamChanged"/>
+
+                                <TextBlock Grid.Row="3" Grid.Column="0" Text="Dày cánh" Style="{StaticResource FieldLabel}"/>
+                                <TextBox x:Name="DoorLeafBox" Grid.Row="3" Grid.Column="1" Text="40" TextChanged="DoorParamChanged"/>
+                                <TextBlock Grid.Row="3" Grid.Column="3" Text="Góc mở" Style="{StaticResource FieldLabel}"/>
+                                <ComboBox x:Name="DoorAngleBox" Grid.Row="3" Grid.Column="4" SelectionChanged="DoorParamChanged">
+                                    <ComboBoxItem Content="90°" IsSelected="True"/>
+                                    <ComboBoxItem Content="60°"/>
+                                    <ComboBoxItem Content="45°"/>
+                                    <ComboBoxItem Content="30°"/>
+                                </ComboBox>
+
+                                <TextBlock Grid.Row="4" Grid.Column="0" Text="Điểm gốc" Style="{StaticResource FieldLabel}"/>
+                                <ComboBox x:Name="DoorPivotBox" Grid.Row="4" Grid.Column="1" SelectionChanged="DoorParamChanged">
+                                    <ComboBoxItem Content="Bản lề trái" IsSelected="True"/>
+                                    <ComboBoxItem Content="Tim cửa"/>
+                                    <ComboBoxItem Content="Bản lề phải"/>
+                                </ComboBox>
+                                <TextBlock Grid.Row="4" Grid.Column="3" Text="Mã (ẩn)" Style="{StaticResource FieldLabel}"/>
+                                <TextBox x:Name="DoorTagBox" Grid.Row="4" Grid.Column="4" Text="D1" TextChanged="DoorParamChanged"/>
+                            </Grid>
+                        </Border>
+
+                        <TextBlock Text="KHOÉT TƯỜNG, HƯỚNG MỞ &amp; CHI TIẾT" Style="{StaticResource SectionLabel}"/>
+                        <Border Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="6" Padding="9,6">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="75"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Khoét tường" Style="{StaticResource FieldLabel}"/>
+                                    <ComboBox x:Name="DoorCutModeBox" Grid.Column="1">
+                                        <ComboBoxItem Content="Tự trống khi Copy/Move (Wipeout - Khuyên dùng)" IsSelected="True"/>
+                                        <ComboBoxItem Content="Cắt tách tường cố định"/>
+                                        <ComboBoxItem Content="Không cắt tường"/>
+                                    </ComboBox>
+                                </Grid>
+                                <WrapPanel>
+                                    <CheckBox x:Name="DoorNativeDynamicChk" Content="Dùng mẫu Dynamic ngoài (mũi tên xanh, khác Preview)" IsChecked="False" FontWeight="SemiBold" Foreground="#B4A07D"/>
+                                </WrapPanel>
+                                <WrapPanel>
+                                    <CheckBox x:Name="DoorContinuousChk" Content="Đặt liên tục (ESC dừng)" IsChecked="False"/>
+                                    <CheckBox x:Name="DoorShowTagChk" Content="Hiện mã cửa" IsChecked="False" Checked="DoorParamChanged" Unchecked="DoorParamChanged"/>
+                                    <CheckBox x:Name="DoorAutoIncChk" Content="Tự tăng mã" IsChecked="False"/>
+                                </WrapPanel>
+                                <WrapPanel>
+                                    <CheckBox x:Name="DoorFlipLR" Content="Lật T/P" Checked="DoorParamChanged" Unchecked="DoorParamChanged"/>
+                                    <CheckBox x:Name="DoorFlipIO" Content="Lật T/N" Checked="DoorParamChanged" Unchecked="DoorParamChanged"/>
+                                    <CheckBox x:Name="DoorHandleChk" Content="Tay nắm" IsChecked="True" Checked="DoorParamChanged" Unchecked="DoorParamChanged"/>
+                                    <CheckBox x:Name="DoorCasingChk" Content="Nẹp" IsChecked="True" Checked="DoorParamChanged" Unchecked="DoorParamChanged"/>
+                                    <CheckBox x:Name="DoorThreshChk" Content="Ngưỡng" Checked="DoorParamChanged" Unchecked="DoorParamChanged"/>
+                                    <CheckBox x:Name="DoorGlassChk" Content="Ô kính" Checked="DoorParamChanged" Unchecked="DoorParamChanged"/>
+                                </WrapPanel>
+                                <Grid Margin="0,4,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="68"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Layer đích" Style="{StaticResource FieldLabel}"/>
+                                    <ComboBox x:Name="DoorLayerBox" Grid.Column="1" IsEditable="True" Text="KT-Cua">
+                                        <ComboBoxItem Content="KT-Cua" IsSelected="True"/>
+                                        <ComboBoxItem Content="KT - Noi That"/>
+                                        <ComboBoxItem Content="0"/>
+                                    </ComboBox>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- ĐẶT NHANH TỪ GÓC TƯỜNG (CHƯA ĐÁNH DẤU LỖ CỬA) -->
+                        <Border Background="#1D2228" BorderBrush="#353E48" BorderThickness="1" CornerRadius="6" Padding="8,6" Margin="0,7,0,0">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,5">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="52"/>
+                                        <ColumnDefinition Width="6"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Chừa đố góc (mm):" Style="{StaticResource FieldLabel}" Margin="0,0,6,0"/>
+                                    <TextBox x:Name="DoorCornerOffsetBox" Grid.Column="1" Text="100"/>
+                                    <StackPanel Grid.Column="3" Orientation="Horizontal" HorizontalAlignment="Right">
+                                        <Button Content="0" Style="{StaticResource SecondaryBtn}" Padding="6,2" Margin="0,0,3,0" Click="BtnOffsetQuick_Click"/>
+                                        <Button Content="100" Style="{StaticResource SecondaryBtn}" Padding="5,2" Margin="0,0,3,0" Click="BtnOffsetQuick_Click"/>
+                                        <Button Content="150" Style="{StaticResource SecondaryBtn}" Padding="5,2" Margin="0,0,3,0" Click="BtnOffsetQuick_Click"/>
+                                        <Button Content="200" Style="{StaticResource SecondaryBtn}" Padding="5,2" Click="BtnOffsetQuick_Click"/>
+                                    </StackPanel>
+                                </Grid>
+                                <Button Content="Đặt từ Góc tường (Tự chừa đố + Tự lấy bề rộng cửa)" Style="{StaticResource PrimaryBtn}" Click="BtnPlaceDoorFromCorner_Click"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Grid Margin="0,6,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1.5*"/>
+                                <ColumnDefinition Width="6"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Button Grid.Column="0" Content="Click 3 điểm (Khi đã đánh dấu lỗ cửa)" Style="{StaticResource SecondaryBtn}" Click="BtnPlaceDoor3Pt_Click"/>
+                            <Button Grid.Column="2" Content="Đặt 1 điểm" Style="{StaticResource SecondaryBtn}" Click="BtnPlaceDoor1Pt_Click"/>
+                        </Grid>
+
+                        <Grid Margin="0,6,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="5"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="5"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Button Grid.Column="0" Content="Lấy từ CAD" Style="{StaticResource SecondaryBtn}" Click="BtnPickStudio_Click"/>
+                            <Button Grid.Column="2" Content="Cập nhật 1" Style="{StaticResource SecondaryBtn}" Click="BtnUpdateOne_Click"/>
+                            <Button Grid.Column="4" Content="Cập nhật tất cả" Style="{StaticResource SecondaryBtn}" Click="BtnUpdateAll_Click"/>
+                        </Grid>
+
+                        <Grid Margin="0,5,0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="5"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Button Grid.Column="0" Content="Hiện tất cả mã cửa" Style="{StaticResource SecondaryBtn}" Click="BtnShowAllTags_Click"/>
+                            <Button Grid.Column="2" Content="Ẩn tất cả mã cửa" Style="{StaticResource SecondaryBtn}" Click="BtnHideAllTags_Click"/>
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- TAB 2: TU BEP -->
+            <TabItem Header="Tủ bếp">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,4,2,0">
+                    <StackPanel>
+                        <TextBlock Text="KÍCH THƯỚC TỦ BẾP" Style="{StaticResource SectionLabel}"/>
+                        <Border Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="6" Padding="9,7">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="85"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="78"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="28"/>
+                                    <RowDefinition Height="28"/>
+                                    <RowDefinition Height="28"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="Kiểu bếp" Style="{StaticResource FieldLabel}"/>
+                                <ComboBox x:Name="KitchenKindBox" Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="4" SelectionChanged="KitchenParamChanged">
+                                    <ComboBoxItem Content="Bếp thẳng (Click 2 điểm)" IsSelected="True"/>
+                                    <ComboBoxItem Content="Bếp chữ L (Click 3 điểm)"/>
+                                </ComboBox>
+
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="Dài nhánh 1" Style="{StaticResource FieldLabel}"/>
+                                <TextBox x:Name="KitLen1Box" Grid.Row="1" Grid.Column="1" Text="2400" TextChanged="KitchenParamChanged"/>
+                                <TextBlock Grid.Row="1" Grid.Column="3" Text="Dài nhánh 2" Style="{StaticResource FieldLabel}"/>
+                                <TextBox x:Name="KitLen2Box" Grid.Row="1" Grid.Column="4" Text="1800" TextChanged="KitchenParamChanged"/>
+
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="Sâu tủ (mm)" Style="{StaticResource FieldLabel}"/>
+                                <TextBox x:Name="KitDepthBox" Grid.Row="2" Grid.Column="1" Text="600" TextChanged="KitchenParamChanged"/>
+                                <CheckBox x:Name="KitFlipLChk" Grid.Row="2" Grid.Column="3" Grid.ColumnSpan="2" Content="Đảo chiều L" Checked="KitchenParamChanged" Unchecked="KitchenParamChanged"/>
+                            </Grid>
+                        </Border>
+
+                        <TextBlock Text="THIẾT BỊ &amp; CĂN GIỮA TỰ ĐỘNG" Style="{StaticResource SectionLabel}"/>
+                        <Border Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="6" Padding="9,7">
+                            <StackPanel>
+                                <WrapPanel>
+                                    <CheckBox x:Name="KitSinkChk" Content="Chậu rửa" IsChecked="True" Checked="KitchenParamChanged" Unchecked="KitchenParamChanged"/>
+                                    <CheckBox x:Name="KitCookChk" Content="Bếp nấu" IsChecked="True" Checked="KitchenParamChanged" Unchecked="KitchenParamChanged"/>
+                                    <CheckBox x:Name="KitFridgeChk" Content="Tủ lạnh" Checked="KitchenParamChanged" Unchecked="KitchenParamChanged"/>
+                                </WrapPanel>
+                                <Grid Margin="0,4,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="85"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="42"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="24"/>
+                                        <RowDefinition Height="24"/>
+                                        <RowDefinition Height="28"/>
+                                    </Grid.RowDefinitions>
+
+                                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Vị trí chậu" Style="{StaticResource FieldLabel}"/>
+                                    <Slider x:Name="KitSinkSlider" Grid.Row="0" Grid.Column="1" Minimum="0.18" Maximum="0.82" Value="0.30" VerticalAlignment="Center" ValueChanged="KitchenSliderChanged"/>
+                                    <TextBlock x:Name="KitSinkPctText" Grid.Row="0" Grid.Column="2" Text="30%" HorizontalAlignment="Right" FontSize="11" Foreground="{StaticResource TextMuted}"/>
+
+                                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Vị trí bếp" Style="{StaticResource FieldLabel}"/>
+                                    <Slider x:Name="KitCookSlider" Grid.Row="1" Grid.Column="1" Minimum="0.18" Maximum="0.82" Value="0.70" VerticalAlignment="Center" ValueChanged="KitchenSliderChanged"/>
+                                    <TextBlock x:Name="KitCookPctText" Grid.Row="1" Grid.Column="2" Text="70%" HorizontalAlignment="Right" FontSize="11" Foreground="{StaticResource TextMuted}"/>
+
+                                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Vùng nấu" Style="{StaticResource FieldLabel}"/>
+                                    <ComboBox x:Name="KitBurnersBox" Grid.Row="2" Grid.Column="1" SelectionChanged="KitchenParamChanged">
+                                        <ComboBoxItem Content="2 vùng nấu" IsSelected="True"/>
+                                        <ComboBoxItem Content="3 vùng nấu"/>
+                                    </ComboBox>
+                                    <Button Grid.Row="2" Grid.Column="2" Content="Giữa" Style="{StaticResource SecondaryBtn}" Padding="4,2" Margin="4,1,0,1" Click="BtnKitchenAutoCenter_Click"/>
+                                </Grid>
+
+                                <Grid Margin="0,5,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="85"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Layer đích" Style="{StaticResource FieldLabel}"/>
+                                    <ComboBox x:Name="KitLayerBox" Grid.Column="1" IsEditable="True" Text="KT - Noi That">
+                                        <ComboBoxItem Content="KT - Noi That" IsSelected="True"/>
+                                        <ComboBoxItem Content="0"/>
+                                    </ComboBox>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1.5*"/>
+                                <ColumnDefinition Width="6"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Button Grid.Column="0" Content="Click điểm vẽ bếp (2đ / 3đ)" Style="{StaticResource PrimaryBtn}" Click="BtnPlaceKitchenPts_Click"/>
+                            <Button Grid.Column="2" Content="Đặt 1 điểm" Style="{StaticResource SecondaryBtn}" Click="BtnPlaceKitchen_Click"/>
+                        </Grid>
+
+                        <Grid Margin="0,6,0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="5"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="5"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Button Grid.Column="0" Content="Lấy từ CAD" Style="{StaticResource SecondaryBtn}" Click="BtnPickStudio_Click"/>
+                            <Button Grid.Column="2" Content="Cập nhật 1" Style="{StaticResource SecondaryBtn}" Click="BtnUpdateOne_Click"/>
+                            <Button Grid.Column="4" Content="Cập nhật tất cả" Style="{StaticResource SecondaryBtn}" Click="BtnUpdateAll_Click"/>
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- TAB 3: NOI THAT & WC -->
+            <TabItem Header="Nội thất">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,4,2,0">
+                    <StackPanel>
+                        <TextBlock Text="NỘI THẤT &amp; VỆ SINH CO GIÃN" Style="{StaticResource SectionLabel}"/>
+                        <Border Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="6" Padding="9,7">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="88"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="75"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="28"/>
+                                    <RowDefinition Height="28"/>
+                                    <RowDefinition Height="28"/>
+                                    <RowDefinition Height="28"/>
+                                    <RowDefinition Height="28"/>
+                                    <RowDefinition Height="28"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="Loại" Style="{StaticResource FieldLabel}"/>
+                                <ComboBox x:Name="FurnKindBox" Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="4" SelectionChanged="FurnKindBox_SelectionChanged">
+                                    <ComboBoxItem Content="Giường ngủ (0 / 1 / 2 tab)" IsSelected="True"/>
+                                    <ComboBoxItem Content="Tủ quần áo (tự chia khoang)"/>
+                                    <ComboBoxItem Content="Bàn ăn (4 / 6 / 8 ghế)"/>
+                                    <ComboBoxItem Content="Sofa băng (chữ I + bàn trà)"/>
+                                    <ComboBoxItem Content="Sofa góc (chữ L + bàn trà)"/>
+                                    <ComboBoxItem Content="Bộ WC (Lavabo + Bồn cầu + Vách tắm)"/>
+                                    <ComboBoxItem Content="Cầu thang 2 vế (chữ U, tự chia bậc)"/>
+                                    <ComboBoxItem Content="Thang máy gia đình"/>
+                                </ComboBox>
+
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="Rộng / Dài" Style="{StaticResource FieldLabel}"/>
+                                <TextBox x:Name="FurnWidthBox" Grid.Row="1" Grid.Column="1" Text="1800" TextChanged="FurnParamChanged"/>
+                                <TextBlock Grid.Row="1" Grid.Column="3" Text="Sâu / Dài" Style="{StaticResource FieldLabel}"/>
+                                <TextBox x:Name="FurnDepthBox" Grid.Row="1" Grid.Column="4" Text="2000" TextChanged="FurnParamChanged"/>
+
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="Tab giường" Style="{StaticResource FieldLabel}"/>
+                                <ComboBox x:Name="FurnNightstandBox" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="4" SelectionChanged="FurnParamChanged">
+                                    <ComboBoxItem Content="0 tab đầu giường"/>
+                                    <ComboBoxItem Content="1 tab đầu giường (phải)"/>
+                                    <ComboBoxItem Content="2 tab đầu giường (2 bên)" IsSelected="True"/>
+                                </ComboBox>
+
+                                <TextBlock Grid.Row="3" Grid.Column="0" Text="Ghế / Số bậc" Style="{StaticResource FieldLabel}"/>
+                                <ComboBox x:Name="FurnSeatsBox" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="4" SelectionChanged="FurnParamChanged">
+                                    <ComboBoxItem Content="4 ghế / 17 bậc"/>
+                                    <ComboBoxItem Content="6 ghế / 21 bậc" IsSelected="True"/>
+                                    <ComboBoxItem Content="8 ghế / 25 bậc"/>
+                                </ComboBox>
+
+                                <CheckBox x:Name="FurnSlidingChk" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Content="Cửa lùa / Bàn trà / Số bậc" IsChecked="True" Checked="FurnParamChanged" Unchecked="FurnParamChanged"/>
+                                <CheckBox x:Name="FurnFlipLChk" Grid.Row="4" Grid.Column="3" Grid.ColumnSpan="2" Content="Đảo chiều L / WC" Checked="FurnParamChanged" Unchecked="FurnParamChanged"/>
+
+                                <TextBlock Grid.Row="5" Grid.Column="0" Text="Layer đích" Style="{StaticResource FieldLabel}"/>
+                                <ComboBox x:Name="FurnLayerBox" Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="4" IsEditable="True" Text="KT - Noi That">
+                                    <ComboBoxItem Content="KT - Noi That" IsSelected="True"/>
+                                    <ComboBoxItem Content="0"/>
+                                </ComboBox>
+                            </Grid>
+                        </Border>
+
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1.4*"/>
+                                <ColumnDefinition Width="6"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Button Grid.Column="0" Content="Click 2 điểm (Tự đo kích thước)" Style="{StaticResource PrimaryBtn}" Click="BtnPlaceFurn2Pt_Click"/>
+                            <Button Grid.Column="2" Content="Đặt 1 điểm" Style="{StaticResource SecondaryBtn}" Click="BtnPlaceFurn1Pt_Click"/>
+                        </Grid>
+
+                        <Grid Margin="0,6,0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="5"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="5"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Button Grid.Column="0" Content="Lấy từ CAD" Style="{StaticResource SecondaryBtn}" Click="BtnPickStudio_Click"/>
+                            <Button Grid.Column="2" Content="Cập nhật 1" Style="{StaticResource SecondaryBtn}" Click="BtnUpdateOne_Click"/>
+                            <Button Grid.Column="4" Content="Cập nhật tất cả" Style="{StaticResource SecondaryBtn}" Click="BtnUpdateAll_Click"/>
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- TAB 4: KY HIEU KIEN TRUC -->
+            <TabItem Header="Ký hiệu">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,4,2,0">
+                    <StackPanel>
+                        <TextBlock Text="NHÃN TÊN PHÒNG &amp; TỰ ĐO DIỆN TÍCH (m²)" Style="{StaticResource SectionLabel}"/>
+                        <Border Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="6" Padding="9,8">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="75"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Tên phòng" Style="{StaticResource FieldLabel}"/>
+                                    <ComboBox x:Name="RoomNameBox" Grid.Column="1" IsEditable="True" Text="PHÒNG NGỦ">
+                                        <ComboBoxItem Content="PHÒNG KHÁCH"/>
+                                        <ComboBoxItem Content="BẾP - ĂN"/>
+                                        <ComboBoxItem Content="PHÒNG NGỦ" IsSelected="True"/>
+                                        <ComboBoxItem Content="WC"/>
+                                        <ComboBoxItem Content="BAN CÔNG"/>
+                                        <ComboBoxItem Content="SẢNH THANG"/>
+                                        <ComboBoxItem Content="PHÒNG THỜ"/>
+                                        <ComboBoxItem Content="SÂN PHƠI"/>
+                                    </ComboBox>
+                                </Grid>
+                                <Grid Margin="0,0,0,5">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="5"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Button Grid.Column="0" Content="Kích điểm đo m² (Đa giác)" Style="{StaticResource PrimaryBtn}" Click="BtnRoomPickPoints_Click"/>
+                                    <Button Grid.Column="2" Content="Chọn khung PL / Cạnh" Style="{StaticResource PrimaryBtn}" Click="BtnRoomPickObject_Click"/>
+                                </Grid>
+                                <Button Content="Quét nhanh 2 góc (Phòng chữ nhật)" Style="{StaticResource SecondaryBtn}" Click="BtnRoomPickBox_Click"/>
+                                <CheckBox x:Name="RoomIncludeDimsChk" Content="Kèm kích thước Dài × Rộng (VD: 3.50×4.20m)" IsChecked="True" Margin="0,5,0,0" FontSize="11"/>
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock Text="KÝ HIỆU CAO ĐỘ" Style="{StaticResource SectionLabel}"/>
+                        <Border Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="6" Padding="9,8">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="75"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="6"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="Cao độ" Style="{StaticResource FieldLabel}"/>
+                                <ComboBox x:Name="ElevTextBox" Grid.Column="1" IsEditable="True" Text="±0.000">
+                                    <ComboBoxItem Content="±0.000" IsSelected="True"/>
+                                    <ComboBoxItem Content="+0.150"/>
+                                    <ComboBoxItem Content="+3.600"/>
+                                    <ComboBoxItem Content="+7.000"/>
+                                    <ComboBoxItem Content="+10.400"/>
+                                    <ComboBoxItem Content="-0.050"/>
+                                </ComboBox>
+                                <Button Grid.Column="3" Content="Đặt Cao độ" Style="{StaticResource PrimaryBtn}" Padding="14,5" Click="BtnPlaceElev_Click"/>
+                            </Grid>
+                        </Border>
+
+                        <TextBlock Text="KÝ HIỆU MẶT CẮT" Style="{StaticResource SectionLabel}"/>
+                        <Border Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="6" Padding="9,8">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="75"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="6"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="Tên cắt" Style="{StaticResource FieldLabel}"/>
+                                <TextBox x:Name="SectionLabelBox" Grid.Column="1" Text="A"/>
+                                <Button Grid.Column="3" Content="Vẽ Mặt cắt (2 điểm)" Style="{StaticResource PrimaryBtn}" Padding="12,5" Click="BtnPlaceSection_Click"/>
+                            </Grid>
+                        </Border>
+                        <TextBlock Text="DIM NHANH ĐA LỚP (CHI TIẾT + TỔNG)" Style="{StaticResource SectionLabel}"/>
+                        <Border Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="6" Padding="9,8" Margin="0,0,0,4">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="75"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="6"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="Cách lớp" Style="{StaticResource FieldLabel}"/>
+                                <TextBox x:Name="DimSpacingBox" Grid.Column="1" Text="550"/>
+                                <Button Grid.Column="3" Content="Vẽ Dim đa lớp (Click điểm → Enter)" Style="{StaticResource PrimaryBtn}" Padding="10,5" Click="BtnAutoDim_Click"/>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem Header="Tiện ích &amp; In">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,4,2,0">
+                    <StackPanel>
+                        <TextBlock Text="IN NHANH PDF &amp; XUẤT ẢNH SIÊU NÉT (4K / 5K / 8K)" Style="{StaticResource SectionLabel}"/>
+                        <Border Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="6" Padding="8">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="6"/>
+                                        <ColumnDefinition Width="68"/>
+                                    </Grid.ColumnDefinitions>
+                                    <ComboBox x:Name="PlotModeBox" Grid.Column="0">
+                                        <ComboBoxItem Content="Bộ 1: Đen Than – Vàng Đồng (Sang trọng)" IsSelected="True"/>
+                                        <ComboBoxItem Content="Bộ 2: Xanh Navy – Xám Hiện Đại"/>
+                                        <ComboBoxItem Content="Bộ 3: Đen – Xám Kỹ Thuật Sắc Nét"/>
+                                    </ComboBox>
+                                    <ComboBox x:Name="PlotPaperBox" Grid.Column="2">
+                                        <ComboBoxItem Content="A3" IsSelected="True"/>
+                                        <ComboBoxItem Content="A4"/>
+                                    </ComboBox>
+                                </Grid>
+                                <Grid Margin="0,0,0,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="6"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Button Grid.Column="0" Content="In nhanh PDF (Quét 2 góc)" Style="{StaticResource PrimaryBtn}" Click="BtnQuickPlotPdf_Click"/>
+                                    <Button Grid.Column="2" Content="Chuẩn hóa Nét in A3" Style="{StaticResource SecondaryBtn}" Click="BtnNormalizePlot_Click"/>
+                                </Grid>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="135"/>
+                                        <ColumnDefinition Width="6"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <ComboBox x:Name="ImagePresetBox" Grid.Column="0">
+                                        <ComboBoxItem Content="PNG 4K (Rõ nét)" Tag="PNG_4K" IsSelected="True"/>
+                                        <ComboBoxItem Content="PNG 5K (Siêu nét)" Tag="PNG_5K"/>
+                                        <ComboBoxItem Content="PNG 8K (Cực đại)" Tag="PNG_8K"/>
+                                        <ComboBoxItem Content="JPG 4K (Nhẹ Zalo)" Tag="JPG_4K"/>
+                                        <ComboBoxItem Content="PNG Nền trong 4K" Tag="PNG_TRANS_4K"/>
+                                    </ComboBox>
+                                    <Button Grid.Column="2" Content="Xuất Ảnh nhanh (Quét 2 góc)" Style="{StaticResource PrimaryBtn}" Click="BtnQuickExportImage_Click"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock Text="QUẢN LÝ LAYOUT &amp; IN GỘP NHIỀU TỜ PDF (INPRO)" Style="{StaticResource SectionLabel}"/>
+                        <Border Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="6" Padding="8">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,5">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="4"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="4"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Button Grid.Column="0" Content="Làm mới DS Layout" Style="{StaticResource SecondaryBtn}" Padding="6,3" Click="BtnRefreshLayouts_Click"/>
+                                    <Button Grid.Column="2" Content="Chọn hết" Style="{StaticResource SecondaryBtn}" Padding="8,3" Click="BtnSelectAllLayouts_Click"/>
+                                    <Button Grid.Column="4" Content="Bỏ chọn" Style="{StaticResource SecondaryBtn}" Padding="8,3" Click="BtnClearLayouts_Click"/>
+                                </Grid>
+                                <ListBox x:Name="LayoutListBox" SelectionMode="Extended" Height="105" Background="#14171A" BorderBrush="{StaticResource BorderSubtle}" Margin="0,0,0,6"/>
+                                <Button Content="In gộp các Layout đã chọn → 1 File PDF (INPRO)" Style="{StaticResource PrimaryBtn}" Margin="0,0,0,7" Click="BtnPublishLayouts_Click"/>
+                                <Grid Margin="0,0,0,5">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="48"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="6"/>
+                                        <ColumnDefinition Width="42"/>
+                                        <ColumnDefinition Width="46"/>
+                                        <ColumnDefinition Width="6"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Tiền tố" Style="{StaticResource FieldLabel}"/>
+                                    <TextBox x:Name="LayoutPrefixBox" Grid.Column="1" Text="KT-"/>
+                                    <TextBlock Grid.Column="3" Text="Từ số" Style="{StaticResource FieldLabel}"/>
+                                    <TextBox x:Name="LayoutStartBox" Grid.Column="4" Text="1"/>
+                                    <CheckBox x:Name="LayoutPadChk" Grid.Column="6" Content="01" IsChecked="True" Margin="0"/>
+                                </Grid>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="6"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Button Grid.Column="0" Content="Đánh số Layout (SETKTSEQ)" Style="{StaticResource SecondaryBtn}" Click="BtnRenumberLayouts_Click"/>
+                                    <Button Grid.Column="2" Content="Reset tên (RESETPRO)" Style="{StaticResource SecondaryBtn}" Click="BtnResetLayouts_Click"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock Text="DỌN SẠCH LAYER RÁC (SAU KHI COPY THƯ VIỆN)" Style="{StaticResource SectionLabel}"/>
+                        <Border Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="6" Padding="8">
+                            <StackPanel>
+                                <Button Content="Dọn Layer rác toàn bản vẽ (Auto Clean + Purge)" Style="{StaticResource PrimaryBtn}" Click="BtnAutoCleanDrawing_Click"/>
+                                <Grid Margin="0,6,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="5"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Button Grid.Column="0" Content="Dọn 1 Block (Layer 0)" Style="{StaticResource SecondaryBtn}" Click="BtnCleanBlock_Click"/>
+                                    <Button Grid.Column="2" Content="Đổi Base Point" Style="{StaticResource SecondaryBtn}" Click="BtnChangeBasePoint_Click"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock Text="LẬT NHANH &amp; SỬA BLOCK (LIÊN TỤC)" Style="{StaticResource SectionLabel}"/>
+                        <Border Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="6" Padding="8">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="5"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Button Grid.Column="0" Content="Lật Trái / Phải" Style="{StaticResource SecondaryBtn}" Click="BtnFlipLR_Click"/>
+                                    <Button Grid.Column="2" Content="Lật Trong / Ngoài" Style="{StaticResource SecondaryBtn}" Click="BtnFlipIO_Click"/>
+                                </Grid>
+                                <Button Margin="0,6,0,0" Content="Mở BEDIT (Sửa chi tiết / Dynamic Grip)" Style="{StaticResource SecondaryBtn}" Click="BtnOpenBedit_Click"/>
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock Text="THỐNG KÊ CỬA (TOÀN BẢN VẼ HOẶC TỪNG TẦNG)" Style="{StaticResource SectionLabel}"/>
+                        <Border Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="6" Padding="8" Margin="0,0,0,4">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="5"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="5"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Button Grid.Column="0" Content="TK Toàn file" Style="{StaticResource PrimaryBtn}" Click="BtnScheduleCad_Click"/>
+                                <Button Grid.Column="2" Content="TK Theo tầng" Style="{StaticResource PrimaryBtn}" Click="BtnScheduleFloor_Click"/>
+                                <Button Grid.Column="4" Content="Xuất CSV" Style="{StaticResource SecondaryBtn}" Click="BtnScheduleCsv_Click"/>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+
+        <!-- STATUS BAR -->
+        <Border Grid.Row="3" Background="#14171A" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="4" Padding="8,5" Margin="0,7,0,0">
+            <TextBlock x:Name="StatusText" Text="Sẵn sàng — VTARCH Block Studio v3.0 (mã cửa mặc định ẩn cho mặt bằng kiến trúc)." FontSize="11" Foreground="#9CA3AF" TextTrimming="CharacterEllipsis"/>
+        </Border>
+    </Grid>
+</UserControl>
