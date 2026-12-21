@@ -206,7 +206,7 @@
             </Grid.ColumnDefinitions>
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                 <Border Width="8" Height="8" CornerRadius="4" Background="{StaticResource AccentGold}" Margin="0,0,7,0"/>
-                <TextBlock Text="VTARCH BLOCK STUDIO v5.9" FontWeight="Bold" FontSize="13" Foreground="#F3F4F6"/>
+                <TextBlock Text="VTARCH BLOCK STUDIO v6.0" FontWeight="Bold" FontSize="13" Foreground="#F3F4F6"/>
             </StackPanel>
             <TextBlock Grid.Column="1" Text="0 Layer rác • Dynamic gốc" FontSize="10.5" Foreground="{StaticResource TextMuted}"/>
         </Grid>
@@ -227,7 +227,7 @@
         <TabControl x:Name="MainTabs" Grid.Row="2" SelectionChanged="MainTabs_SelectionChanged">
 
             <!-- TAB 1: CUA & CUA SO -->
-            <TabItem Header="Cửa &amp; CS">
+            <TabItem Header="Cửa">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,4,2,0">
                     <StackPanel>
                         <TextBlock Text="MẪU HAY DÙNG (PRESET)" Style="{StaticResource SectionLabel}"/>
@@ -702,7 +702,115 @@
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
-            <TabItem Header="Tiện ích &amp; In">
+            <!-- TAB 5: LAYER & CHUAN HOA -->
+            <TabItem Header="Layer">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,4,2,0">
+                    <StackPanel>
+                        <TextBlock Text="BỘ LAYER CHUẨN VTARCH (1 CLICK CHO FILE MỚI)" Style="{StaticResource SectionLabel}"/>
+                        <Border Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="6" Padding="8">
+                            <StackPanel>
+                                <ComboBox x:Name="LayerThemeBox" Margin="0,0,0,6">
+                                    <ComboBoxItem Content="Bộ 1: Đen Than – Vàng Đồng (Mặc định VTARCH)" IsSelected="True"/>
+                                    <ComboBoxItem Content="Bộ 2: Xanh Navy – Xám Hiện Đại"/>
+                                    <ComboBoxItem Content="Bộ 3: Đen – Xám Kỹ Thuật Sắc Nét"/>
+                                </ComboBox>
+                                <Button Content="Tạo đủ 13 Layer chuẩn VTARCH (VTLAYERS)" Style="{StaticResource PrimaryBtn}" Margin="0,0,0,6" Click="BtnSetupVtarchLayers_Click"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="6"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Button Grid.Column="0" Content="Lưu Layer file này" Style="{StaticResource SecondaryBtn}" Click="BtnSaveMyLayers_Click"/>
+                                    <Button Grid.Column="2" Content="Áp Layer riêng đã lưu" Style="{StaticResource SecondaryBtn}" Click="BtnApplyMyLayers_Click"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock Text="CHUYỂN NHANH LAYER ĐANG VẼ" Style="{StaticResource SectionLabel}"/>
+                        <Border Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="6" Padding="8">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,5">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="4"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="4"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="4"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Button Grid.Column="0" Content="Tường" Tag="KT- Net Cat" Style="{StaticResource SecondaryBtn}" Padding="4,5" Click="BtnQuickSetLayer_Click"/>
+                                    <Button Grid.Column="2" Content="Cột" Tag="KT- Cot" Style="{StaticResource SecondaryBtn}" Padding="4,5" Click="BtnQuickSetLayer_Click"/>
+                                    <Button Grid.Column="4" Content="Cửa" Tag="KT-Cua" Style="{StaticResource SecondaryBtn}" Padding="4,5" Click="BtnQuickSetLayer_Click"/>
+                                    <Button Grid.Column="6" Content="Nội thất" Tag="KT - Noi That" Style="{StaticResource SecondaryBtn}" Padding="4,5" Click="BtnQuickSetLayer_Click"/>
+                                </Grid>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="4"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="4"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="4"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Button Grid.Column="0" Content="Dim" Tag="KT- Dim" Style="{StaticResource SecondaryBtn}" Padding="4,5" Click="BtnQuickSetLayer_Click"/>
+                                    <Button Grid.Column="2" Content="Ghi chú" Tag="KT- Ghi Chu" Style="{StaticResource SecondaryBtn}" Padding="4,5" Click="BtnQuickSetLayer_Click"/>
+                                    <Button Grid.Column="4" Content="Trục" Tag="KT - Truc" Style="{StaticResource SecondaryBtn}" Padding="4,5" Click="BtnQuickSetLayer_Click"/>
+                                    <Button Grid.Column="6" Content="Khuất" Tag="KT- Net Khuat" Style="{StaticResource SecondaryBtn}" Padding="4,5" Click="BtnQuickSetLayer_Click"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock Text="BẬT / TẮT NHANH NHÓM LAYER (KHỎI MỞ BẢNG LA)" Style="{StaticResource SectionLabel}"/>
+                        <Border Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="6" Padding="8">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,5">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="6"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Button Grid.Column="0" Content="Ẩn / Hiện Nội thất" Tag="FURN" Style="{StaticResource SecondaryBtn}" Click="BtnToggleLayerGroup_Click"/>
+                                    <Button Grid.Column="2" Content="Ẩn / Hiện Dim &amp; Chữ" Tag="DIMTEXT" Style="{StaticResource SecondaryBtn}" Click="BtnToggleLayerGroup_Click"/>
+                                </Grid>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="6"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Button Grid.Column="0" Content="Ẩn / Hiện Hatch" Tag="HATCH" Style="{StaticResource SecondaryBtn}" Click="BtnToggleLayerGroup_Click"/>
+                                    <Button Grid.Column="2" Content="Hiện tất cả Layer" Tag="ALL_ON" Style="{StaticResource PrimaryBtn}" Click="BtnToggleLayerGroup_Click"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock Text="TEXTSTYLE, DIMSTYLE &amp; CHUẨN HÓA BYLAYER" Style="{StaticResource SectionLabel}"/>
+                        <Border Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="6" Padding="8" Margin="0,0,0,4">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="135"/>
+                                        <ColumnDefinition Width="6"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <ComboBox x:Name="DimScaleBox" Grid.Column="0">
+                                        <ComboBoxItem Content="Tỷ lệ 1/100 (MB)" Tag="100" IsSelected="True"/>
+                                        <ComboBoxItem Content="Tỷ lệ 1/75" Tag="75"/>
+                                        <ComboBoxItem Content="Tỷ lệ 1/50 (CT)" Tag="50"/>
+                                    </ComboBox>
+                                    <Button Grid.Column="2" Content="Tạo Text &amp; DimStyle (VTSTYLE)" Style="{StaticResource PrimaryBtn}" Click="BtnSetupStyles_Click"/>
+                                </Grid>
+                                <Button Content="Ép toàn bộ về ByLayer + Xóa Layer rác (VTBYLAYER)" Style="{StaticResource PrimaryBtn}" Click="BtnForceByLayer_Click"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="In &amp; Tiện ích">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,4,2,0">
                     <StackPanel>
                         <TextBlock Text="IN NHANH PDF &amp; XUẤT ẢNH SIÊU NÉT (4K / 5K / 8K)" Style="{StaticResource SectionLabel}"/>
@@ -850,7 +958,7 @@
 
         <!-- STATUS BAR -->
         <Border Grid.Row="3" Background="#14171A" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="4" Padding="8,5" Margin="0,7,0,0">
-            <TextBlock x:Name="StatusText" Text="Sẵn sàng — VTARCH Block Studio v3.0 (mã cửa mặc định ẩn cho mặt bằng kiến trúc)." FontSize="11" Foreground="#9CA3AF" TextTrimming="CharacterEllipsis"/>
+            <TextBlock x:Name="StatusText" Text="Sẵn sàng — VTARCH Block Studio v6.0 (Layer chuẩn, Text/DimStyle, 3 Bộ màu Studio, Xuất Ảnh 4K–8K &amp; PDF)." FontSize="11" Foreground="#9CA3AF" TextTrimming="CharacterEllipsis"/>
         </Border>
     </Grid>
 </UserControl>

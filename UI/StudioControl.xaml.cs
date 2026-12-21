@@ -211,14 +211,14 @@ namespace VTARCH.BlockStudio.UI
         private void MainTabs_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (e.Source != MainTabs) return;
-            // Hide top 2D preview on Library tab so the Visual Thumbnail Grid gets FULL height!
-            bool isLibTab = MainTabs.SelectedIndex == 4;
+            // Hide top 2D preview on Layer & Print/Utility tabs so they get FULL height!
+            bool hidePreview = MainTabs.SelectedIndex >= 4;
             if (PreviewPanel != null && PreviewRow != null)
             {
-                PreviewPanel.Visibility = isLibTab ? System.Windows.Visibility.Collapsed : System.Windows.Visibility.Visible;
-                PreviewRow.Height = isLibTab ? new GridLength(0) : new GridLength(190);
+                PreviewPanel.Visibility = hidePreview ? System.Windows.Visibility.Collapsed : System.Windows.Visibility.Visible;
+                PreviewRow.Height = hidePreview ? new GridLength(0) : new GridLength(190);
             }
-            if (!isLibTab) RedrawPreview();
+            if (!hidePreview) RedrawPreview();
         }
 
         private void DoorPresetBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -474,9 +474,61 @@ namespace VTARCH.BlockStudio.UI
 
         public void SelectPlotLayoutTab()
         {
-            if (MainTabs != null && MainTabs.Items.Count > 4)
-                MainTabs.SelectedIndex = 4;
+            if (MainTabs != null && MainTabs.Items.Count > 5)
+                MainTabs.SelectedIndex = 5;
             RefreshLayoutList();
+        }
+
+        // =====================================================================
+        // TAB 5: LAYER CHUAN, TEXT/DIMSTYLE & BYLAYER
+        // =====================================================================
+        private void BtnSetupVtarchLayers_Click(object sender, RoutedEventArgs e)
+        {
+            int themeIdx = LayerThemeBox?.SelectedIndex ?? 0;
+            RunCad(() => StandardEngine.SetupStandardLayers(themeIdx, useCustomPreset: false));
+        }
+
+        private void BtnSaveMyLayers_Click(object sender, RoutedEventArgs e)
+        {
+            RunCad(() => StandardEngine.SaveCurrentDrawingLayers());
+        }
+
+        private void BtnApplyMyLayers_Click(object sender, RoutedEventArgs e)
+        {
+            int themeIdx = LayerThemeBox?.SelectedIndex ?? 0;
+            if (!StandardEngine.HasCustomLayerPreset)
+            {
+                SetStatus("Chưa có bộ Layer riêng nào — hãy bấm 'Lưu Layer file này' trước!");
+                return;
+            }
+            RunCad(() => StandardEngine.SetupStandardLayers(themeIdx, useCustomPreset: true));
+        }
+
+        private void BtnQuickSetLayer_Click(object sender, RoutedEventArgs e)
+        {
+            string lay = (sender as Button)?.Tag?.ToString();
+            if (string.IsNullOrWhiteSpace(lay)) return;
+            int themeIdx = LayerThemeBox?.SelectedIndex ?? 0;
+            RunCad(() => StandardEngine.SetCurrentLayer(lay, themeIdx));
+        }
+
+        private void BtnToggleLayerGroup_Click(object sender, RoutedEventArgs e)
+        {
+            string group = (sender as Button)?.Tag?.ToString() ?? "ALL_ON";
+            RunCad(() => StandardEngine.ToggleLayerGroup(group));
+        }
+
+        private void BtnSetupStyles_Click(object sender, RoutedEventArgs e)
+        {
+            int sc = 100;
+            if (int.TryParse((DimScaleBox?.SelectedItem as ComboBoxItem)?.Tag?.ToString(), out int parsed))
+                sc = parsed;
+            RunCad(() => StandardEngine.SetupStandardStyles(sc));
+        }
+
+        private void BtnForceByLayer_Click(object sender, RoutedEventArgs e)
+        {
+            RunCad(() => StandardEngine.ForceAllEntitiesByLayerAndRemapJunk());
         }
 
         private void RefreshLayoutList()

@@ -1,6 +1,6 @@
-# VTARCH Block Studio (v5.9)
+# VTARCH Block Studio (v6.0)
 
-Plugin **.NET 8 WPF Dark-Mode** chuyên dụng cho **Autodesk AutoCAD / AutoCAD Architecture 2025 – 2026** do **VTARCH** (`vtarchvn`) phát triển — tối ưu tốc độ vẽ kiến trúc, đo diện tích, chuẩn hóa nét màu Studio và xuất PDF/Ảnh 4K–8K trực tiếp trong AutoCAD.
+Plugin **.NET 8 WPF Dark-Mode** chuyên dụng cho **Autodesk AutoCAD / AutoCAD Architecture 2025 – 2026** do **VTARCH** (`vtarchvn`) phát triển — tối ưu tốc độ vẽ kiến trúc, khởi tạo bộ Layer & Dim/TextStyle chuẩn trong 1 click, đo diện tích, chuẩn hóa nét màu Studio và xuất PDF/Ảnh 4K–8K trực tiếp trong AutoCAD.
 
 ---
 
@@ -15,36 +15,36 @@ Plugin **.NET 8 WPF Dark-Mode** chuyên dụng cho **Autodesk AutoCAD / AutoCAD 
 
 ---
 
-## Tính năng nổi bật (v5.9)
+## Tính năng nổi bật (v6.0)
 
-### 1. Vẽ Cửa, Cửa sổ & Cửa cuốn Dynamic gốc AutoCAD
+### 1. Bộ Layer chuẩn VTARCH, TextStyle/DimStyle & Chuẩn hóa ByLayer (MỚI ở v6.0)
+- **Tạo đủ 13 Layer chuẩn VTARCH trong 1 Click (`VTLAYERS`)**: tự tạo đúng tên (`KT- Net Cat`, `KT- Cot`, `KT-Cua`, `KT - Noi That`, `KT - Truc`, `KT- Dim`, `KT- Hatch`, `KT- Net Khuat`...), tự nạp đường nét trục (`ACAD_ISO04W100`) & nét đứt (`DASHED2`), áp sẵn **1 trong 3 Bộ màu Studio TrueColor**.
+- **Lưu & áp bộ Layer riêng của bạn**: bấm **`Lưu Layer file này`** → lưu vào `VTARCH_Layers.txt` để áp sang mọi bản vẽ mới sau này.
+- **Chuyển nhanh Layer đang vẽ & Ẩn/Hiện nhanh**: 8 nút chuyển layer tức thì (*Tường / Cột / Cửa / Nội thất / Dim / Ghi chú / Trục / Khuất*) + 4 nút ẩn/hiện nhanh (*Nội thất*, *Dim & Chữ*, *Hatch*, *Hiện tất cả `VTLAYON`*).
+- **TextStyle & DimStyle chuẩn kiến trúc (`VTSTYLE`)**: 1 click tạo `VTARCH_TEXT` (Unicode tiếng Việt sạch) + 3 DimStyle tỷ lệ **`1/50` – `1/75` – `1/100`** (gạch xéo Architectural Tick, chữ đúng 2.3mm khi in A3) + tự cân `LTSCALE`.
+- **Ép ByLayer & Xóa Layer rác (`VTBYLAYER`)**: đưa toàn bộ màu/nét về `ByLayer`, gom layer rác nhập ngoài (`1-60%淡显`, `P-家居陈设`, `FF-FURN`...) về đúng layer chuẩn rồi Purge sạch.
+
+### 2. Vẽ Cửa, Cửa sổ & Cửa cuốn Dynamic gốc AutoCAD
 - Hỗ trợ: **Cửa đi 1 cánh, 2 cánh, cửa lùa, cửa sổ 2/4 cánh, vách kính, Cửa cuốn Gara (`RollingShutter`)**.
-- **Click 3 điểm** (*Bản lề → Khóa → Mép tường đối diện*) tự đo chiều dày tường & hướng mở.
-- **3 chế độ khoét tường**: `Wipeout` ẩn khung (tự liền tường khi di chuyển), Cắt tách tường, hoặc Không cắt.
-- **100% Dynamic Block gốc AutoCAD**: gửi file `.dwg` sang máy không cài plugin vẫn kéo/lật/sửa bình thường, không sinh Layer rác.
+- **Click 3 điểm** (*Bản lề → Khóa → Mép tường đối diện*) tự đo chiều dày tường & hướng mở, 3 chế độ khoét tường (`Wipeout` / Cắt tường / Không cắt).
+- **100% Dynamic Block gốc AutoCAD**: gửi file `.dwg` sang máy không cài plugin vẫn sửa bình thường, 0 Layer rác.
 
-### 2. Tủ bếp, Cầu thang, Nội thất & Ký hiệu nhanh
+### 3. Tủ bếp, Cầu thang, Nội thất & Ký hiệu nhanh
 - **Tủ bếp**: Bếp thẳng (2 điểm) & Bếp chữ L (3 điểm) kèm chậu rửa, bếp từ, tủ lạnh.
-- **Nội thất & Cầu thang**: Giường ngủ, tủ quần áo, bàn ăn, cầu thang bộ tự chia bậc.
-- **Tiện ích mặt bằng**: Dim nhanh 3 lớp (`VTDIM3`), Thống kê cửa ra bảng AutoCAD + Excel (`VTSCHED`), Dọn Layer rác (`VTCLEAN`), Lật Trái/Phải (`VTFLIPLR`), Lật Trong/Ngoài (`VTFLIPIO`), Đổi Base Point không nhảy vị trí (`VTBASEPT`).
+- **Nội thất & Cầu thang**: Giường ngủ, tủ quần áo, bàn ăn, sofa, WC, cầu thang bộ tự chia bậc, thang máy.
+- **Tiện ích mặt bằng**: Dim nhanh đa lớp (`VTDIM3`), Thống kê cửa ra bảng CAD + Excel (`VTSCHED`), Lật Trái/Phải (`VTFLIPLR`), Lật Trong/Ngoài (`VTFLIPIO`), Đổi Base Point (`VTBASEPT`).
 
-### 3. Tính diện tích phòng 3 chế độ (`VTROOM` / `VTAREA_PT` / `VTAREA_PL`)
-- **Quét hình chữ nhật**: chọn 2 góc, có tùy chọn tự ghi thêm kích thước **`Dài × Rộng`** (vd: `12.55 m² (2.65×4.74m)`).
-- **Kích điểm đa giác tự do (`VTAREA_PT`)**: đo nhanh phòng méo, phòng chữ L.
-- **Chọn khung Polyline / Hatch / Cạnh (`VTAREA_PL`)**: hỗ trợ cả Polyline khép kín thủ công.
+### 4. Tính diện tích phòng 3 chế độ (`VTROOM` / `VTAREA_PT` / `VTAREA_PL`)
+- **Quét hình chữ nhật**: chọn 2 góc, có tùy chọn tự ghi thêm **`Dài × Rộng`** (vd: `12.55 m² (2.65×4.74m)`).
+- **Kích điểm đa giác tự do (`VTAREA_PT`)** & **Chọn khung Polyline / Hatch / Cạnh (`VTAREA_PL`)**.
 
-### 4. In nhanh PDF & Xuất Ảnh 4K / 5K / 8K chuẩn Studio (`VTPLOT`, `VTIMG`, `VTPLOTSET`)
-- **In nhanh PDF A3 / A4**: quét vùng trên Model Space, tự xoay Ngang/Dọc vừa khít trang.
-- **Xuất Ảnh siêu nét trực tiếp** (không cần qua PDF): **PNG 4K / 5K / 8K**, **JPG 4K**, **PNG nền trong suốt 4K**.
-- **3 Bộ Màu Studio TrueColor tích hợp sẵn** (giúp bản vẽ nền trắng đậm nét, có chiều sâu, không bạc màu Dim/Trục):
-  1. **Bộ 1 — VTARCH Đen Than – Vàng Đồng** *(Mặc định, sang trọng — phù hợp trình duyệt chủ đầu tư)*
+### 5. In nhanh PDF & Xuất Ảnh 4K / 5K / 8K chuẩn Studio (`VTPLOT`, `VTIMG`, `VTPLOTSET`)
+- **In nhanh PDF A3 / A4** & **Xuất Ảnh trực tiếp** (**PNG 4K / 5K / 8K**, **JPG 4K**, **PNG nền trong 4K**) không cần qua PDF.
+- **3 Bộ Màu Studio TrueColor tích hợp sẵn**:
+  1. **Bộ 1 — VTARCH Đen Than – Vàng Đồng** *(Mặc định, sang trọng — trình duyệt CĐT)*
   2. **Bộ 2 — Xanh Navy – Xám Hiện Đại** *(Tối giản, hiện đại)*
-  3. **Bộ 3 — Đen – Xám Kỹ Thuật Sắc Nét** *(Chuẩn hồ sơ thi công đơn sắc phân cấp đậm–nhạt)*
-
-### 5. In hàng loạt nhiều Layout & Quản lý tên tờ (`INPRO`, `SETKTSEQ`, `RESETPRO`)
-- **`SETKTSEQ`**: đánh số tự động hàng loạt Layout (`KT-01`, `KT-02`...).
-- **`INPRO`**: xuất nhiều Layout gộp thành 1 file PDF duy nhất.
-- **`RESETPRO`**: đặt lại tên Layout mặc định.
+  3. **Bộ 3 — Đen – Xám Kỹ Thuật Sắc Nét** *(Đơn sắc phân cấp đậm–nhạt)*
+- **In gộp nhiều Layout (`INPRO`)**, đánh số tự động (`SETKTSEQ`), reset tên (`RESETPRO`).
 
 ---
 
@@ -52,14 +52,15 @@ Plugin **.NET 8 WPF Dark-Mode** chuyên dụng cho **Autodesk AutoCAD / AutoCAD 
 
 | Lệnh | Chức năng |
 |---|---|
-| `VTSTUDIO` | Mở bảng điều khiển **VTARCH Block Studio** |
+| `VTSTUDIO` | Mở bảng điều khiển **VTARCH Block Studio v6.0** |
+| `VTLAYERS` | Tạo đủ 13 Layer chuẩn VTARCH (1 click) |
+| `VTSTYLE` | Tạo TextStyle `VTARCH_TEXT` & 3 DimStyle chuẩn (`1/50`, `1/75`, `1/100`) |
+| `VTBYLAYER` | Ép toàn bộ đối tượng về `ByLayer` & dọn Layer rác |
+| `VTLAYON` | Bật sáng lại tất cả Layer |
 | `VTROOM` / `VTAREA_PT` / `VTAREA_PL` | Tính diện tích phòng (Chữ nhật / Kích điểm / Chọn Polyline) |
 | `VTDIM3` | Dim nhanh đa lớp |
 | `VTSCHED` | Thống kê cửa ra bảng CAD & CSV/Excel |
-| `VTCLEAN` | Dọn Layer rác |
-| `VTPLOT` | In nhanh PDF A3 / A4 |
-| `VTIMG` | Xuất ảnh nhanh 4K / 5K / 8K |
-| `VTPLOTSET` | Chuẩn hóa nét & màu Studio cho toàn bộ Layer |
+| `VTPLOT` / `VTIMG` / `VTPLOTSET` | In nhanh PDF A3/A4, Xuất Ảnh 4K–8K, Chuẩn nét màu Studio |
 | `INPRO` / `SETKTSEQ` / `RESETPRO` | In gộp nhiều Layout PDF & đánh số Layout tự động |
 
 ---

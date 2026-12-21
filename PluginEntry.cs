@@ -75,7 +75,7 @@ namespace VTARCH.BlockStudio
 
             var doc = Application.DocumentManager.MdiActiveDocument;
             if (doc != null)
-                doc.Editor.WriteMessage("\n[VTARCH Block Studio v5.9] Da san sang (3 Bo mau Studio TrueColor + Xuat Anh 4K/5K/8K + In PDF)! Go VTSTUDIO.\n");
+                doc.Editor.WriteMessage("\n[VTARCH Block Studio v6.0] Da san sang (Bo Layer chuan + Text/DimStyle + 3 Bo mau Studio + Xuat Anh 4K/8K + PDF)! Go VTSTUDIO.\n");
         }
 
         private static void OnRibbonItemInitialized(object sender, RibbonItemEventArgs e)
@@ -96,7 +96,7 @@ namespace VTARCH.BlockStudio
             RibbonBuilder.EnsureRibbonTab();
             if (_palette == null)
             {
-                _palette = new PaletteSet("VTARCH Block Studio v5.9", PaletteGuid)
+                _palette = new PaletteSet("VTARCH Block Studio v6.0", PaletteGuid)
                 {
                     Style = PaletteSetStyles.ShowAutoHideButton | PaletteSetStyles.ShowCloseButton | PaletteSetStyles.ShowPropertiesMenu,
                     MinimumSize = new Size(415, 620),
@@ -198,6 +198,34 @@ namespace VTARCH.BlockStudio
         public static void ScheduleCmd()
         {
             string msg = CadBlockEngine.GenerateDoorSchedule(true, true, false);
+            Application.DocumentManager.MdiActiveDocument?.Editor.WriteMessage("\n[VTARCH] " + msg + "\n");
+        }
+
+        [CommandMethod("VTLAYERS")]
+        public static void SetupLayersCmd()
+        {
+            string msg = StandardEngine.SetupStandardLayers(themeIndex: 0, useCustomPreset: false);
+            Application.DocumentManager.MdiActiveDocument?.Editor.WriteMessage("\n[VTARCH] " + msg + "\n");
+        }
+
+        [CommandMethod("VTSTYLE")]
+        public static void SetupStylesCmd()
+        {
+            string msg = StandardEngine.SetupStandardStyles(activeScaleDenom: 100);
+            Application.DocumentManager.MdiActiveDocument?.Editor.WriteMessage("\n[VTARCH] " + msg + "\n");
+        }
+
+        [CommandMethod("VTBYLAYER")]
+        public static void ForceByLayerCmd()
+        {
+            string msg = StandardEngine.ForceAllEntitiesByLayerAndRemapJunk();
+            Application.DocumentManager.MdiActiveDocument?.Editor.WriteMessage("\n[VTARCH] " + msg + "\n");
+        }
+
+        [CommandMethod("VTLAYON")]
+        public static void AllLayersOnCmd()
+        {
+            string msg = StandardEngine.ToggleLayerGroup("ALL_ON");
             Application.DocumentManager.MdiActiveDocument?.Editor.WriteMessage("\n[VTARCH] " + msg + "\n");
         }
     }

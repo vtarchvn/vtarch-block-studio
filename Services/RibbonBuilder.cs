@@ -43,18 +43,19 @@ namespace VTARCH.BlockStudio.Services
                 p1Src.Items.Add(row1);
                 tab.Panels.Add(p1);
 
-                // Panel 2: Mặt bằng nhanh
-                var p2Src = new RibbonPanelSource { Title = "Mặt bằng nhanh" };
+                // Panel 2: Mặt bằng & Chuẩn hóa
+                var p2Src = new RibbonPanelSource { Title = "Mặt bằng & Chuẩn" };
                 var p2 = new RibbonPanel { Source = p2Src };
 
-                p2Src.Items.Add(MakeButton("Dọn Layer\nRác", "VTCLEAN", true, "CL", Color.FromRgb(16, 185, 129)));
+                p2Src.Items.Add(MakeButton("Bộ Layer\nVTARCH", "VTLAYERS", true, "LA", Color.FromRgb(56, 189, 248)));
+                p2Src.Items.Add(MakeButton("Dọn Layer\n& ByLayer", "VTBYLAYER", true, "CL", Color.FromRgb(16, 185, 129)));
 
                 var row2 = new RibbonRowPanel();
-                row2.Items.Add(MakeButton("Dim nhanh đa lớp", "VTDIM3", false, "D3", Color.FromRgb(148, 163, 184)));
+                row2.Items.Add(MakeButton("Text & Dim chuẩn", "VTSTYLE", false, "ST", Color.FromRgb(180, 160, 125)));
                 row2.Items.Add(new RibbonRowBreak());
                 row2.Items.Add(MakeButton("Nhãn phòng (m²)", "VTROOM", false, "m²", Color.FromRgb(180, 160, 125)));
                 row2.Items.Add(new RibbonRowBreak());
-                row2.Items.Add(MakeButton("Thống kê cửa", "VTSCHED", false, "TK", Color.FromRgb(180, 160, 125)));
+                row2.Items.Add(MakeButton("Dim nhanh đa lớp", "VTDIM3", false, "D3", Color.FromRgb(148, 163, 184)));
                 p2Src.Items.Add(row2);
                 tab.Panels.Add(p2);
 
