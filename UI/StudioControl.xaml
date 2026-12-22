@@ -206,7 +206,7 @@
             </Grid.ColumnDefinitions>
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                 <Border Width="8" Height="8" CornerRadius="4" Background="{StaticResource AccentGold}" Margin="0,0,7,0"/>
-                <TextBlock Text="VTARCH BLOCK STUDIO v6.6" FontWeight="Bold" FontSize="13" Foreground="#F3F4F6"/>
+                <TextBlock Text="VTARCH BLOCK STUDIO v6.7" FontWeight="Bold" FontSize="13" Foreground="#F3F4F6"/>
             </StackPanel>
             <TextBlock Grid.Column="1" Text="0 Layer rác • Dynamic gốc" FontSize="10.5" Foreground="{StaticResource TextMuted}"/>
         </Grid>
@@ -1097,7 +1097,7 @@
 
         <!-- STATUS BAR -->
         <Border Grid.Row="3" Background="#14171A" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="4" Padding="8,5" Margin="0,7,0,0">
-            <TextBlock x:Name="StatusText" Text="Sẵn sàng — VTARCH Block Studio v6.6 (Xuất SketchUp 1-Click kèm .rbz, Xếp tầng 3D, Layout A3 4 mẫu khung, PDF đúng tỷ lệ)." FontSize="11" Foreground="#9CA3AF" TextTrimming="CharacterEllipsis"/>
+            <TextBlock x:Name="StatusText" Text="Sẵn sàng — VTARCH Block Studio v6.7 (Xuất SketchUp chống mất nét tường AEC_WALL &amp; hết chồng Dynamic Block + .rbz)." FontSize="11" Foreground="#9CA3AF" TextTrimming="CharacterEllipsis"/>
         </Border>
     </Grid>
 </UserControl>

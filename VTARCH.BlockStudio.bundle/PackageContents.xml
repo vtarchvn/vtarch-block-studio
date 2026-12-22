@@ -2,17 +2,17 @@
 <ApplicationPackage SchemaVersion="1.0"
                     AutodeskProduct="AutoCAD"
                     Name="VTARCH Block Studio"
-                    Description="VTARCH Block Studio v6.6 (Xuat SketchUp 1-Click kem .rbz + Xep tang 3D + 4 Mau Khung ten A3/A4 + In PDF dung ty le + Layer &amp; DimStyle)"
-                    AppVersion="6.6.0"
+                    Description="VTARCH Block Studio v6.7 (Xuat SketchUp 1-Click: tu explode AEC_WALL &amp; Dynamic Block chong mat net + .rbz + Layout A3 + PDF dung ty le)"
+                    AppVersion="6.7.0"
                     Author="VTARCH"
                     ProductCode="{7E4C87D0-16BE-42D7-D8FF-360E4BDE7123}">
   <CompanyDetails Name="VTARCH" />
   <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R25.0" SeriesMax="R26.9" />
-  <Components Description="VTARCH Block Studio v6.6 .NET 8 Plugin">
+  <Components Description="VTARCH Block Studio v6.7 .NET 8 Plugin">
     <ComponentEntry AppName="VTARCH.BlockStudio"
-                    Version="6.6.0"
-                    ModuleName="./Contents/VTARCH.BlockStudio.v66.dll"
-                    AppDescription="VTARCH Block Studio v6.6 Architectural Drafting, 1-Click SketchUp .rbz Bridge, Layout A3 &amp; Exact Scale PDF Suite"
+                    Version="6.7.0"
+                    ModuleName="./Contents/VTARCH.BlockStudio.v67.dll"
+                    AppDescription="VTARCH Block Studio v6.7 Architectural Drafting, 1-Click SketchUp .rbz Bridge, Layout A3 &amp; Exact Scale PDF Suite"
                     LoadOnAutoCADStartup="True">
       <Commands GroupName="VTARCH_STUDIO">
         <Command Local="VTSTUDIO" Global="VTSTUDIO" />

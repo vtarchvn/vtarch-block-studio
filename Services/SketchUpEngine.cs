@@ -227,17 +227,46 @@ namespace VTARCH.BlockStudio.Services
 
                         using (var tr = dstDb.TransactionManager.StartTransaction())
                         {
+                            var dstMs = (BlockTableRecord)tr.GetObject(dstMsId, OpenMode.ForWrite);
+                            var clonedPrimary = new List<Entity>();
                             foreach (IdPair pair in idMap)
                             {
                                 if (!pair.IsPrimary || !pair.IsCloned || pair.Value.IsNull || pair.Value.IsErased) continue;
                                 var ent = tr.GetObject(pair.Value, OpenMode.ForWrite) as Entity;
-                                if (ent == null) continue;
+                                if (ent != null) clonedPrimary.Add(ent);
+                            }
 
+                            foreach (var ent in clonedPrimary)
+                            {
                                 string tag = MapToSketchUpTag(ent.Layer ?? "", prefix);
+                                bool isAec = ent.GetRXClass().Name.StartsWith("AecDb", StringComparison.OrdinalIgnoreCase);
+                                bool isDynBlock = ent is BlockReference br && (br.IsDynamicBlock || br.Name.StartsWith("*U", StringComparison.OrdinalIgnoreCase));
+
+                                // Explode AEC_WALL (so SketchUp doesn't drop walls!) & Dynamic Blocks (so SketchUp doesn't show all hidden visibility states!)
+                                if (isAec || isDynBlock)
+                                {
+                                    var explodedCurves = new List<Entity>();
+                                    CollectExplodedCleanCurves(ent, explodedCurves, depth: 0);
+                                    if (explodedCurves.Count > 0)
+                                    {
+                                        foreach (var sub in explodedCurves)
+                                        {
+                                            dstMs.AppendEntity(sub);
+                                            tr.AddNewlyCreatedDBObject(sub, true);
+                                            sub.Layer = tag;
+                                            sub.Color = Color.FromColorIndex(ColorMethod.ByLayer, 256);
+                                            sub.LineWeight = LineWeight.ByLayer;
+                                            FlattenAndShiftEntity(sub, dx, dy, zTarget);
+                                            totalCloned++;
+                                        }
+                                        ent.Erase();
+                                        continue;
+                                    }
+                                }
+
                                 ent.Layer = tag;
                                 ent.Color = Color.FromColorIndex(ColorMethod.ByLayer, 256);
                                 ent.LineWeight = LineWeight.ByLayer;
-
                                 FlattenAndShiftEntity(ent, dx, dy, zTarget);
                                 totalCloned++;
                             }
@@ -282,6 +311,47 @@ namespace VTARCH.BlockStudio.Services
             catch (Exception ex)
             {
                 return "Lỗi xuất SketchUp: " + ex.Message;
+            }
+        }
+
+        private static void CollectExplodedCleanCurves(Entity source, List<Entity> output, int depth)
+        {
+            if (source == null || depth > 3) return;
+            using (var pieces = new DBObjectCollection())
+            {
+                try { source.Explode(pieces); }
+                catch { return; }
+
+                foreach (DBObject obj in pieces)
+                {
+                    if (!(obj is Entity sub)) { obj.Dispose(); continue; }
+
+                    // Skip clutter generated when exploding AEC_WALL or Dynamic Blocks
+                    if (sub is Hatch || sub is Wipeout || sub is DBText || sub is MText ||
+                        sub is Dimension || sub is Leader || sub is MLeader || sub is Solid ||
+                        sub is AttributeDefinition || sub is AttributeReference || sub is DBPoint)
+                    {
+                        sub.Dispose();
+                        continue;
+                    }
+
+                    // Keep clean 2D curves directly
+                    if (sub is Line || sub is Polyline || sub is Polyline2d || sub is Arc ||
+                        sub is Circle || sub is Ellipse || sub is Spline)
+                    {
+                        output.Add(sub);
+                    }
+                    else if (sub is BlockReference || sub.GetRXClass().Name.StartsWith("AecDb", StringComparison.OrdinalIgnoreCase))
+                    {
+                        // Recursively explode nested sub-blocks / AEC sub-components
+                        CollectExplodedCleanCurves(sub, output, depth + 1);
+                        sub.Dispose();
+                    }
+                    else
+                    {
+                        sub.Dispose();
+                    }
+                }
             }
         }
 
