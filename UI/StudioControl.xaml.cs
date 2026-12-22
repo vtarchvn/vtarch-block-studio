@@ -450,6 +450,7 @@ namespace VTARCH.BlockStudio.UI
         }
         private const string DefaultDirHint = "(Mặc định: Cùng thư mục DWG)";
         private string _customOutputDir = "";
+        private string _customTitleBlockDwg = "";
 
         private void LoadPlotOutputUi()
         {
@@ -457,12 +458,40 @@ namespace VTARCH.BlockStudio.UI
             try
             {
                 _customOutputDir = PlotEngine.LoadCustomOutputFolder();
+                _customTitleBlockDwg = PlotEngine.LoadCustomTitleBlockDwg();
                 if (PlotOutputDirBox != null)
                     PlotOutputDirBox.Text = string.IsNullOrWhiteSpace(_customOutputDir) ? DefaultDirHint : _customOutputDir;
                 if (PlotAskSaveChk != null)
                     PlotAskSaveChk.IsChecked = PlotEngine.LoadAskEveryTime();
+                if (BtnBrowseTitleBlock != null && !string.IsNullOrWhiteSpace(_customTitleBlockDwg))
+                    BtnBrowseTitleBlock.ToolTip = "File khung tên .dwg: " + _customTitleBlockDwg;
             }
             finally { _suppressUpdate = false; }
+        }
+
+        private void NewLayTemplateBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (_suppressUpdate) return;
+            if (NewLayTemplateBox?.SelectedIndex == 2 && string.IsNullOrWhiteSpace(_customTitleBlockDwg))
+                BtnBrowseTitleBlock_Click(sender, e);
+        }
+
+        private void BtnBrowseTitleBlock_Click(object sender, RoutedEventArgs e)
+        {
+            var dlg = new OpenFileDialog
+            {
+                Title = "VTARCH — Chọn file Khung tên bản vẽ (.dwg)",
+                Filter = "AutoCAD Drawing (*.dwg)|*.dwg",
+                CheckFileExists = true
+            };
+            if (dlg.ShowDialog() == true && !string.IsNullOrWhiteSpace(dlg.FileName))
+            {
+                _customTitleBlockDwg = dlg.FileName;
+                if (NewLayTemplateBox != null) NewLayTemplateBox.SelectedIndex = 2;
+                if (BtnBrowseTitleBlock != null) BtnBrowseTitleBlock.ToolTip = "File khung tên .dwg: " + _customTitleBlockDwg;
+                PlotEngine.SaveOutputSettings(_customOutputDir, PlotAskSaveChk?.IsChecked == true, _customTitleBlockDwg);
+                SetStatus("Đã nạp khung tên .dwg: " + System.IO.Path.GetFileName(_customTitleBlockDwg));
+            }
         }
 
         private void BtnBrowseOutputDir_Click(object sender, RoutedEventArgs e)
@@ -526,15 +555,18 @@ namespace VTARCH.BlockStudio.UI
             string code = (NewLayCodeBox?.Text ?? "KT-01").Trim();
             string title = (NewLayTitleBox?.Text ?? "MẶT BẰNG KIẾN TRÚC").Trim();
             string project = (NewLayProjectBox?.Text ?? "CÔNG TRÌNH NHÀ Ở").Trim();
+            string client = (NewLayClientBox?.Text ?? "CHỦ ĐẦU TƯ").Trim();
             int scaleDenom = 100;
             int.TryParse((NewLayScaleBox?.SelectedItem as ComboBoxItem)?.Tag?.ToString(), out scaleDenom);
             if (scaleDenom <= 0) scaleDenom = 100;
             string paper = (NewLayPaperBox?.SelectedIndex ?? 0) == 1 ? "A4" : "A3";
+            int templateMode = NewLayTemplateBox?.SelectedIndex ?? 0;
+            string customDwg = _customTitleBlockDwg;
             int themeIdx = PlotModeBox?.SelectedIndex ?? 0;
             bool colorAccent = themeIdx != 2;
 
             RunCad(
-                () => LayoutEngine.CreateLayoutFromModelWindow(code, title, project, scaleDenom, paper, colorAccent),
+                () => LayoutEngine.CreateLayoutFromModelWindow(code, title, project, scaleDenom, paper, colorAccent, templateMode, customDwg, client),
                 () =>
                 {
                     RefreshLayoutList();

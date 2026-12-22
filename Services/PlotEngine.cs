@@ -55,15 +55,32 @@ namespace VTARCH.BlockStudio.Services
             return false;
         }
 
-        public static void SaveOutputSettings(string customFolder, bool askEveryTime)
+        public static string LoadCustomTitleBlockDwg()
         {
             try
             {
+                if (!File.Exists(SettingsPath)) return "";
+                foreach (string line in File.ReadAllLines(SettingsPath, Encoding.UTF8))
+                {
+                    if (line.StartsWith("TITLEBLOCK_DWG=", StringComparison.OrdinalIgnoreCase))
+                        return line.Substring(15).Trim();
+                }
+            }
+            catch { }
+            return "";
+        }
+
+        public static void SaveOutputSettings(string customFolder, bool askEveryTime, string customTitleBlockDwg = null)
+        {
+            try
+            {
+                string tbDwg = customTitleBlockDwg ?? LoadCustomTitleBlockDwg();
                 Directory.CreateDirectory(Path.GetDirectoryName(SettingsPath) ?? ".");
                 File.WriteAllLines(SettingsPath, new[]
                 {
                     "OUT_DIR=" + (customFolder ?? "").Trim(),
-                    "ASK_SAVE=" + (askEveryTime ? "1" : "0")
+                    "ASK_SAVE=" + (askEveryTime ? "1" : "0"),
+                    "TITLEBLOCK_DWG=" + (tbDwg ?? "").Trim()
                 }, new UTF8Encoding(false));
             }
             catch { }
