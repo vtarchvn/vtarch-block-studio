@@ -37,6 +37,7 @@ namespace VTARCH.BlockStudio.UI
             {
                 _isLoaded = true;
                 RefreshPresets();
+                LoadPlotOutputUi();
                 RedrawPreview();
             };
         }
@@ -447,12 +448,75 @@ namespace VTARCH.BlockStudio.UI
             bool colorAccent = themeIdx != 2;
             RunCad(() => PlotEngine.NormalizePlotLayers(colorAccent, themeIdx));
         }
+        private const string DefaultDirHint = "(Mặc định: Cùng thư mục DWG)";
+        private string _customOutputDir = "";
+
+        private void LoadPlotOutputUi()
+        {
+            _suppressUpdate = true;
+            try
+            {
+                _customOutputDir = PlotEngine.LoadCustomOutputFolder();
+                if (PlotOutputDirBox != null)
+                    PlotOutputDirBox.Text = string.IsNullOrWhiteSpace(_customOutputDir) ? DefaultDirHint : _customOutputDir;
+                if (PlotAskSaveChk != null)
+                    PlotAskSaveChk.IsChecked = PlotEngine.LoadAskEveryTime();
+            }
+            finally { _suppressUpdate = false; }
+        }
+
+        private void BtnBrowseOutputDir_Click(object sender, RoutedEventArgs e)
+        {
+            var dlg = new OpenFolderDialog
+            {
+                Title = "VTARCH — Chọn thư mục lưu file PDF / Ảnh xuất ra",
+                InitialDirectory = !string.IsNullOrWhiteSpace(_customOutputDir) && System.IO.Directory.Exists(_customOutputDir)
+                    ? _customOutputDir
+                    : Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory)
+            };
+            if (dlg.ShowDialog() == true && !string.IsNullOrWhiteSpace(dlg.FolderName))
+            {
+                _customOutputDir = dlg.FolderName;
+                if (PlotOutputDirBox != null) PlotOutputDirBox.Text = _customOutputDir;
+                PlotEngine.SaveOutputSettings(_customOutputDir, PlotAskSaveChk?.IsChecked == true);
+                SetStatus("Đã đặt thư mục lưu: " + _customOutputDir);
+            }
+        }
+
+        private void BtnOpenOutputDir_Click(object sender, RoutedEventArgs e)
+        {
+            var doc = Autodesk.AutoCAD.ApplicationServices.Application.DocumentManager.MdiActiveDocument;
+            string dir = PlotEngine.ResolveOutputDir(doc, _customOutputDir);
+            try
+            {
+                if (System.IO.Directory.Exists(dir))
+                    System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(dir) { UseShellExecute = true });
+            }
+            catch { }
+        }
+
+        private void BtnResetOutputDir_Click(object sender, RoutedEventArgs e)
+        {
+            _customOutputDir = "";
+            if (PlotOutputDirBox != null) PlotOutputDirBox.Text = DefaultDirHint;
+            PlotEngine.SaveOutputSettings("", PlotAskSaveChk?.IsChecked == true);
+            SetStatus("Đã đặt lại nơi lưu mặc định (cùng thư mục file DWG).");
+        }
+
+        private void PlotAskSaveChk_Changed(object sender, RoutedEventArgs e)
+        {
+            if (_suppressUpdate) return;
+            PlotEngine.SaveOutputSettings(_customOutputDir, PlotAskSaveChk?.IsChecked == true);
+        }
+
         private void BtnQuickPlotPdf_Click(object sender, RoutedEventArgs e)
         {
             int themeIdx = PlotModeBox?.SelectedIndex ?? 0;
             bool colorAccent = themeIdx != 2;
             string paper = (PlotPaperBox?.SelectedIndex ?? 0) == 1 ? "A4" : "A3";
-            RunCad(() => { PlotEngine.NormalizePlotLayers(colorAccent, themeIdx); return PlotEngine.QuickExportPdfWindow(colorAccent, paper); });
+            string outDir = _customOutputDir;
+            bool askSave = PlotAskSaveChk?.IsChecked == true;
+            RunCad(() => { PlotEngine.NormalizePlotLayers(colorAccent, themeIdx); return PlotEngine.QuickExportPdfWindow(colorAccent, paper, outDir, askSave); });
         }
 
         private void BtnQuickExportImage_Click(object sender, RoutedEventArgs e)
@@ -460,7 +524,9 @@ namespace VTARCH.BlockStudio.UI
             int themeIdx = PlotModeBox?.SelectedIndex ?? 0;
             bool colorAccent = themeIdx != 2;
             string preset = (ImagePresetBox?.SelectedItem as ComboBoxItem)?.Tag?.ToString() ?? "PNG_4K";
-            RunCad(() => { PlotEngine.NormalizePlotLayers(colorAccent, themeIdx); return PlotEngine.QuickExportImageWindow(colorAccent, preset); });
+            string outDir = _customOutputDir;
+            bool askSave = PlotAskSaveChk?.IsChecked == true;
+            RunCad(() => { PlotEngine.NormalizePlotLayers(colorAccent, themeIdx); return PlotEngine.QuickExportImageWindow(colorAccent, preset, outDir, askSave); });
         }
 
         private List<string> GetSelectedLayoutNames()
@@ -547,7 +613,9 @@ namespace VTARCH.BlockStudio.UI
         {
             var lays = GetSelectedLayoutNames();
             if (lays.Count == 0) { SetStatus("Hãy chọn ít nhất 1 Layout trong danh sách (hoặc bấm Chọn hết)."); return; }
-            RunCad(() => PlotEngine.PublishLayoutsToSinglePdf(lays));
+            string outDir = _customOutputDir;
+            bool askSave = PlotAskSaveChk?.IsChecked == true;
+            RunCad(() => PlotEngine.PublishLayoutsToSinglePdf(lays, outDir, askSave));
         }
 
         private void BtnRenumberLayouts_Click(object sender, RoutedEventArgs e)

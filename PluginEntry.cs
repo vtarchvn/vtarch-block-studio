@@ -75,7 +75,7 @@ namespace VTARCH.BlockStudio
 
             var doc = Application.DocumentManager.MdiActiveDocument;
             if (doc != null)
-                doc.Editor.WriteMessage("\n[VTARCH Block Studio v6.0] Da san sang (Bo Layer chuan + Text/DimStyle + 3 Bo mau Studio + Xuat Anh 4K/8K + PDF)! Go VTSTUDIO.\n");
+                doc.Editor.WriteMessage("\n[VTARCH Block Studio v6.1] Da san sang (Layer chuan + Text/DimStyle + Tuy chinh noi luu PDF/Anh 4K-8K)! Go VTSTUDIO.\n");
         }
 
         private static void OnRibbonItemInitialized(object sender, RibbonItemEventArgs e)
@@ -96,7 +96,7 @@ namespace VTARCH.BlockStudio
             RibbonBuilder.EnsureRibbonTab();
             if (_palette == null)
             {
-                _palette = new PaletteSet("VTARCH Block Studio v6.0", PaletteGuid)
+                _palette = new PaletteSet("VTARCH Block Studio v6.1", PaletteGuid)
                 {
                     Style = PaletteSetStyles.ShowAutoHideButton | PaletteSetStyles.ShowCloseButton | PaletteSetStyles.ShowPropertiesMenu,
                     MinimumSize = new Size(415, 620),
@@ -167,14 +167,14 @@ namespace VTARCH.BlockStudio
         [CommandMethod("VTPLOT")]
         public static void QuickPlotCmd()
         {
-            string msg = PlotEngine.QuickExportPdfWindow(colorAccentMode: true, paper: "A3");
+            string msg = PlotEngine.QuickExportPdfWindow(colorAccentMode: true, paper: "A3", customFolder: PlotEngine.LoadCustomOutputFolder(), askSave: PlotEngine.LoadAskEveryTime());
             Application.DocumentManager.MdiActiveDocument?.Editor.WriteMessage("\n[VTARCH] " + msg + "\n");
         }
 
         [CommandMethod("VTIMG")]
         public static void QuickImgCmd()
         {
-            string msg = PlotEngine.QuickExportImageWindow(colorAccentMode: true, preset: "PNG_4K");
+            string msg = PlotEngine.QuickExportImageWindow(colorAccentMode: true, preset: "PNG_4K", customFolder: PlotEngine.LoadCustomOutputFolder(), askSave: PlotEngine.LoadAskEveryTime());
             Application.DocumentManager.MdiActiveDocument?.Editor.WriteMessage("\n[VTARCH] " + msg + "\n");
         }
 

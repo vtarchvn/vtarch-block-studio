@@ -1,4 +1,4 @@
-# VTARCH Block Studio (v6.0)
+# VTARCH Block Studio (v6.1)
 
 Plugin **.NET 8 WPF Dark-Mode** chuyên dụng cho **Autodesk AutoCAD / AutoCAD Architecture 2025 – 2026** do **VTARCH** (`vtarchvn`) phát triển — tối ưu tốc độ vẽ kiến trúc, khởi tạo bộ Layer & Dim/TextStyle chuẩn trong 1 click, đo diện tích, chuẩn hóa nét màu Studio và xuất PDF/Ảnh 4K–8K trực tiếp trong AutoCAD.
 
@@ -15,7 +15,7 @@ Plugin **.NET 8 WPF Dark-Mode** chuyên dụng cho **Autodesk AutoCAD / AutoCAD 
 
 ---
 
-## Tính năng nổi bật (v6.0)
+## Tính năng nổi bật (v6.1)
 
 ### 1. Bộ Layer chuẩn VTARCH, TextStyle/DimStyle & Chuẩn hóa ByLayer (MỚI ở v6.0)
 - **Tạo đủ 13 Layer chuẩn VTARCH trong 1 Click (`VTLAYERS`)**: tự tạo đúng tên (`KT- Net Cat`, `KT- Cot`, `KT-Cua`, `KT - Noi That`, `KT - Truc`, `KT- Dim`, `KT- Hatch`, `KT- Net Khuat`...), tự nạp đường nét trục (`ACAD_ISO04W100`) & nét đứt (`DASHED2`), áp sẵn **1 trong 3 Bộ màu Studio TrueColor**.
@@ -40,6 +40,7 @@ Plugin **.NET 8 WPF Dark-Mode** chuyên dụng cho **Autodesk AutoCAD / AutoCAD 
 
 ### 5. In nhanh PDF & Xuất Ảnh 4K / 5K / 8K chuẩn Studio (`VTPLOT`, `VTIMG`, `VTPLOTSET`)
 - **In nhanh PDF A3 / A4** & **Xuất Ảnh trực tiếp** (**PNG 4K / 5K / 8K**, **JPG 4K**, **PNG nền trong 4K**) không cần qua PDF.
+- **Tùy chỉnh nơi lưu linh hoạt (MỚI ở v6.1)**: chọn sẵn thư mục xuất mặc định (`Chọn...` / `Mở` / `↺` đặt lại) hoặc bật **`Hỏi nơi lưu & tên file mỗi lần xuất (Save As)`** — áp dụng cho cả In PDF, Xuất Ảnh và In gộp Layout (`INPRO`).
 - **3 Bộ Màu Studio TrueColor tích hợp sẵn**:
   1. **Bộ 1 — VTARCH Đen Than – Vàng Đồng** *(Mặc định, sang trọng — trình duyệt CĐT)*
   2. **Bộ 2 — Xanh Navy – Xám Hiện Đại** *(Tối giản, hiện đại)*

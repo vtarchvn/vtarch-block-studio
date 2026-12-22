@@ -206,7 +206,7 @@
             </Grid.ColumnDefinitions>
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                 <Border Width="8" Height="8" CornerRadius="4" Background="{StaticResource AccentGold}" Margin="0,0,7,0"/>
-                <TextBlock Text="VTARCH BLOCK STUDIO v6.0" FontWeight="Bold" FontSize="13" Foreground="#F3F4F6"/>
+                <TextBlock Text="VTARCH BLOCK STUDIO v6.1" FontWeight="Bold" FontSize="13" Foreground="#F3F4F6"/>
             </StackPanel>
             <TextBlock Grid.Column="1" Text="0 Layer rác • Dynamic gốc" FontSize="10.5" Foreground="{StaticResource TextMuted}"/>
         </Grid>
@@ -841,7 +841,7 @@
                                     <Button Grid.Column="0" Content="In nhanh PDF (Quét 2 góc)" Style="{StaticResource PrimaryBtn}" Click="BtnQuickPlotPdf_Click"/>
                                     <Button Grid.Column="2" Content="Chuẩn hóa Nét in A3" Style="{StaticResource SecondaryBtn}" Click="BtnNormalizePlot_Click"/>
                                 </Grid>
-                                <Grid>
+                                <Grid Margin="0,0,0,6">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="135"/>
                                         <ColumnDefinition Width="6"/>
@@ -856,6 +856,24 @@
                                     </ComboBox>
                                     <Button Grid.Column="2" Content="Xuất Ảnh nhanh (Quét 2 góc)" Style="{StaticResource PrimaryBtn}" Click="BtnQuickExportImage_Click"/>
                                 </Grid>
+                                <Grid Margin="0,0,0,4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="46"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="4"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="4"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="4"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Nơi lưu" Style="{StaticResource FieldLabel}"/>
+                                    <TextBox x:Name="PlotOutputDirBox" Grid.Column="1" IsReadOnly="True" Text="(Mặc định: Cùng thư mục DWG)" FontSize="11" ToolTip="Thư mục lưu file PDF / Ảnh xuất ra"/>
+                                    <Button Grid.Column="3" Content="Chọn..." Style="{StaticResource SecondaryBtn}" Padding="7,3" Click="BtnBrowseOutputDir_Click"/>
+                                    <Button Grid.Column="5" Content="Mở" Style="{StaticResource SecondaryBtn}" Padding="7,3" Click="BtnOpenOutputDir_Click" ToolTip="Mở thư mục lưu"/>
+                                    <Button Grid.Column="7" Content="↺" Style="{StaticResource SecondaryBtn}" Padding="6,3" Click="BtnResetOutputDir_Click" ToolTip="Quay về mặc định (cùng thư mục DWG)"/>
+                                </Grid>
+                                <CheckBox x:Name="PlotAskSaveChk" Content="Hỏi nơi lưu &amp; tên file mỗi lần xuất (Save As)" IsChecked="False" FontSize="11" Checked="PlotAskSaveChk_Changed" Unchecked="PlotAskSaveChk_Changed"/>
                             </StackPanel>
                         </Border>
 
@@ -958,7 +976,7 @@
 
         <!-- STATUS BAR -->
         <Border Grid.Row="3" Background="#14171A" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="4" Padding="8,5" Margin="0,7,0,0">
-            <TextBlock x:Name="StatusText" Text="Sẵn sàng — VTARCH Block Studio v6.0 (Layer chuẩn, Text/DimStyle, 3 Bộ màu Studio, Xuất Ảnh 4K–8K &amp; PDF)." FontSize="11" Foreground="#9CA3AF" TextTrimming="CharacterEllipsis"/>
+            <TextBlock x:Name="StatusText" Text="Sẵn sàng — VTARCH Block Studio v6.1 (Layer chuẩn, Text/DimStyle, 3 Bộ màu Studio, Tùy chỉnh nơi lưu PDF/Ảnh)." FontSize="11" Foreground="#9CA3AF" TextTrimming="CharacterEllipsis"/>
         </Border>
     </Grid>
 </UserControl>

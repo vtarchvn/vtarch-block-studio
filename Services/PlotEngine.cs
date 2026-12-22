@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text;
+using Microsoft.Win32;
 using Autodesk.AutoCAD.ApplicationServices;
 using Autodesk.AutoCAD.Colors;
 using Autodesk.AutoCAD.DatabaseServices;
@@ -15,6 +16,93 @@ namespace VTARCH.BlockStudio.Services
 {
     public static class PlotEngine
     {
+        private static string SettingsPath
+        {
+            get
+            {
+                string dir = Path.GetDirectoryName(LibraryStore.StorePath) ?? Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+                return Path.Combine(dir, "VTARCH_PlotSettings.txt");
+            }
+        }
+
+        public static string LoadCustomOutputFolder()
+        {
+            try
+            {
+                if (!File.Exists(SettingsPath)) return "";
+                foreach (string line in File.ReadAllLines(SettingsPath, Encoding.UTF8))
+                {
+                    if (line.StartsWith("OUT_DIR=", StringComparison.OrdinalIgnoreCase))
+                        return line.Substring(8).Trim();
+                }
+            }
+            catch { }
+            return "";
+        }
+
+        public static bool LoadAskEveryTime()
+        {
+            try
+            {
+                if (!File.Exists(SettingsPath)) return false;
+                foreach (string line in File.ReadAllLines(SettingsPath, Encoding.UTF8))
+                {
+                    if (line.StartsWith("ASK_SAVE=", StringComparison.OrdinalIgnoreCase))
+                        return line.Substring(9).Trim() == "1";
+                }
+            }
+            catch { }
+            return false;
+        }
+
+        public static void SaveOutputSettings(string customFolder, bool askEveryTime)
+        {
+            try
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(SettingsPath) ?? ".");
+                File.WriteAllLines(SettingsPath, new[]
+                {
+                    "OUT_DIR=" + (customFolder ?? "").Trim(),
+                    "ASK_SAVE=" + (askEveryTime ? "1" : "0")
+                }, new UTF8Encoding(false));
+            }
+            catch { }
+        }
+
+        public static string ResolveOutputDir(Document doc, string customFolder)
+        {
+            string cf = (customFolder ?? "").Trim();
+            if (!string.IsNullOrEmpty(cf))
+            {
+                try
+                {
+                    Directory.CreateDirectory(cf);
+                    return cf;
+                }
+                catch { }
+            }
+            string dwgPath = doc?.Name ?? "";
+            if (!string.IsNullOrEmpty(dwgPath) && File.Exists(dwgPath))
+                return Path.GetDirectoryName(dwgPath) ?? Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+            return Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+        }
+
+        private static string ResolveFinalOutputPath(string dir, string defaultFileName, string filter, string defaultExt, bool askEveryTime)
+        {
+            if (!askEveryTime)
+                return Path.Combine(dir ?? "", defaultFileName);
+
+            var dlg = new SaveFileDialog
+            {
+                Title = "VTARCH — Chọn nơi lưu file xuất",
+                InitialDirectory = Directory.Exists(dir) ? dir : Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
+                FileName = defaultFileName,
+                Filter = filter,
+                DefaultExt = defaultExt,
+                OverwritePrompt = true
+            };
+            return dlg.ShowDialog() == true ? dlg.FileName : null;
+        }
         // themeIndex: 0 = VTARCH Đen Than - Vàng Đồng, 1 = Xanh Navy - Xám Hiện Đại, 2 = Kỹ thuật Đen - Xám Sắc Nét
         private static Dictionary<string, (Color col, LineWeight lw, int transPct, bool forceContinuous)> GetThemeSpecs(int themeIndex)
         {
@@ -167,7 +255,7 @@ namespace VTARCH.BlockStudio.Services
             return $"Đã chuẩn hóa {updated} layer nét in ({modeLabel}) & bật xem nét trực tiếp!";
         }
 
-        public static string QuickExportPdfWindow(bool colorAccentMode, string paper = "A3")
+        public static string QuickExportPdfWindow(bool colorAccentMode, string paper = "A3", string customFolder = null, bool askSave = false)
         {
             var doc = Application.DocumentManager.MdiActiveDocument;
             if (doc == null) return "Chưa có bản vẽ đang mở.";
@@ -199,16 +287,16 @@ namespace VTARCH.BlockStudio.Services
             double minX = Math.Min(pt1Dcs.X, pt2Dcs.X), maxX = Math.Max(pt1Dcs.X, pt2Dcs.X);
             double minY = Math.Min(pt1Dcs.Y, pt2Dcs.Y), maxY = Math.Max(pt1Dcs.Y, pt2Dcs.Y);
 
-            // 2. Output PDF path right beside DWG (or Desktop if unsaved)
+            // 2. Output PDF path (custom folder or beside DWG, optional SaveFileDialog)
             string dwgPath = doc.Name;
-            string dir = (!string.IsNullOrEmpty(dwgPath) && File.Exists(dwgPath))
-                ? Path.GetDirectoryName(dwgPath)
-                : Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+            string dir = ResolveOutputDir(doc, customFolder ?? LoadCustomOutputFolder());
             string baseName = (!string.IsNullOrEmpty(dwgPath) && File.Exists(dwgPath))
                 ? Path.GetFileNameWithoutExtension(dwgPath)
                 : "VTARCH_Drawing";
             string tag = colorAccentMode ? "CDT" : "KT";
-            string pdfPath = Path.Combine(dir ?? "", $"{baseName}_{paper}_{tag}_{DateTime.Now:HHmmss}.pdf");
+            string defaultName = $"{baseName}_{paper}_{tag}_{DateTime.Now:HHmmss}.pdf";
+            string pdfPath = ResolveFinalOutputPath(dir, defaultName, "PDF Document (*.pdf)|*.pdf", ".pdf", askSave);
+            if (string.IsNullOrEmpty(pdfPath)) return "Đã hủy chọn nơi lưu PDF.";
 
             // Ensure background plot is OFF temporarily so single-sheet plot completes synchronously & cleanly
             object oldBgPlot = Application.GetSystemVariable("BACKGROUNDPLOT");
@@ -323,7 +411,7 @@ namespace VTARCH.BlockStudio.Services
             }
         }
 
-        public static string QuickExportImageWindow(bool colorAccentMode, string preset = "PNG_4K")
+        public static string QuickExportImageWindow(bool colorAccentMode, string preset = "PNG_4K", string customFolder = null, bool askSave = false)
         {
             var doc = Application.DocumentManager.MdiActiveDocument;
             if (doc == null) return "Chưa có bản vẽ đang mở.";
@@ -363,14 +451,15 @@ namespace VTARCH.BlockStudio.Services
             string resKey = preset.Contains("8K") ? "8K_UHD" : (preset.Contains("5K") ? "5K_" : "4K_UHD");
 
             string dwgPath = doc.Name;
-            string dir = (!string.IsNullOrEmpty(dwgPath) && File.Exists(dwgPath))
-                ? Path.GetDirectoryName(dwgPath)
-                : Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+            string dir = ResolveOutputDir(doc, customFolder ?? LoadCustomOutputFolder());
             string baseName = (!string.IsNullOrEmpty(dwgPath) && File.Exists(dwgPath))
                 ? Path.GetFileNameWithoutExtension(dwgPath)
                 : "VTARCH_Drawing";
             string tag = colorAccentMode ? "CDT" : "KT";
-            string imgPath = Path.Combine(dir ?? "", $"{baseName}_{preset}_{tag}_{DateTime.Now:HHmmss}{ext}");
+            string defaultName = $"{baseName}_{preset}_{tag}_{DateTime.Now:HHmmss}{ext}";
+            string filter = isJpg ? "JPEG Image (*.jpg)|*.jpg" : "PNG Image (*.png)|*.png";
+            string imgPath = ResolveFinalOutputPath(dir, defaultName, filter, ext, askSave);
+            if (string.IsNullOrEmpty(imgPath)) return "Đã hủy chọn nơi lưu Ảnh.";
 
             object oldBgPlot = Application.GetSystemVariable("BACKGROUNDPLOT");
             try
@@ -573,7 +662,7 @@ namespace VTARCH.BlockStudio.Services
             return RenumberLayouts(selectedNames, "Layout", 1, padTwoDigits: false);
         }
 
-        public static string PublishLayoutsToSinglePdf(List<string> layoutNames)
+        public static string PublishLayoutsToSinglePdf(List<string> layoutNames, string customFolder = null, bool askSave = false)
         {
             var doc = Application.DocumentManager.MdiActiveDocument;
             if (doc == null) return "Chưa có bản vẽ đang mở.";
@@ -583,9 +672,12 @@ namespace VTARCH.BlockStudio.Services
             if (string.IsNullOrEmpty(dwgPath) || !File.Exists(dwgPath))
                 return "Hãy Ctrl+S lưu bản vẽ .dwg trước khi in gộp nhiều Layout (INPRO).";
 
-            string dir = Path.GetDirectoryName(dwgPath) ?? "";
+            string dir = ResolveOutputDir(doc, customFolder ?? LoadCustomOutputFolder());
             string baseName = Path.GetFileNameWithoutExtension(dwgPath);
-            string pdfPath = Path.Combine(dir, $"{baseName}_INPRO_{DateTime.Now:HHmmss}.pdf");
+            string defaultName = $"{baseName}_INPRO_{DateTime.Now:HHmmss}.pdf";
+            string pdfPath = ResolveFinalOutputPath(dir, defaultName, "PDF Document (*.pdf)|*.pdf", ".pdf", askSave);
+            if (string.IsNullOrEmpty(pdfPath)) return "Đã hủy chọn nơi lưu PDF INPRO.";
+            dir = Path.GetDirectoryName(pdfPath) ?? dir;
             string dsdPath = Path.Combine(Path.GetTempPath(), $"VTARCH_INPRO_{DateTime.Now:HHmmss}.dsd");
 
             try
