@@ -472,7 +472,7 @@ namespace VTARCH.BlockStudio.UI
         private void NewLayTemplateBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (_suppressUpdate) return;
-            if (NewLayTemplateBox?.SelectedIndex == 2 && string.IsNullOrWhiteSpace(_customTitleBlockDwg))
+            if (NewLayTemplateBox?.SelectedIndex == 3 && string.IsNullOrWhiteSpace(_customTitleBlockDwg))
                 BtnBrowseTitleBlock_Click(sender, e);
         }
 
@@ -487,7 +487,7 @@ namespace VTARCH.BlockStudio.UI
             if (dlg.ShowDialog() == true && !string.IsNullOrWhiteSpace(dlg.FileName))
             {
                 _customTitleBlockDwg = dlg.FileName;
-                if (NewLayTemplateBox != null) NewLayTemplateBox.SelectedIndex = 2;
+                if (NewLayTemplateBox != null) NewLayTemplateBox.SelectedIndex = 3;
                 if (BtnBrowseTitleBlock != null) BtnBrowseTitleBlock.ToolTip = "File khung tên .dwg: " + _customTitleBlockDwg;
                 PlotEngine.SaveOutputSettings(_customOutputDir, PlotAskSaveChk?.IsChecked == true, _customTitleBlockDwg);
                 SetStatus("Đã nạp khung tên .dwg: " + System.IO.Path.GetFileName(_customTitleBlockDwg));
@@ -566,7 +566,7 @@ namespace VTARCH.BlockStudio.UI
             bool colorAccent = themeIdx != 2;
 
             RunCad(
-                () => LayoutEngine.CreateLayoutFromModelWindow(code, title, project, scaleDenom, paper, colorAccent, templateMode, customDwg, client),
+                () => LayoutEngine.CreateLayoutFromModelWindow(code, title, project, scaleDenom, paper, colorAccent, templateMode, customDwg, client, themeIdx),
                 () =>
                 {
                     RefreshLayoutList();

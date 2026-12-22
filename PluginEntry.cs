@@ -75,7 +75,7 @@ namespace VTARCH.BlockStudio
 
             var doc = Application.DocumentManager.MdiActiveDocument;
             if (doc != null)
-                doc.Editor.WriteMessage("\n[VTARCH Block Studio v6.3] Da san sang (3 Mau Khung ten A3/A4 co Attribute + Nap .DWG rieng + In PDF dung ty le)! Go VTSTUDIO.\n");
+                doc.Editor.WriteMessage("\n[VTARCH Block Studio v6.4] Da san sang (Khung mau co san + Font Arial Unicode + Dong bo mau Layout & In PDF)! Go VTSTUDIO.\n");
         }
 
         private static void OnRibbonItemInitialized(object sender, RibbonItemEventArgs e)
@@ -96,7 +96,7 @@ namespace VTARCH.BlockStudio
             RibbonBuilder.EnsureRibbonTab();
             if (_palette == null)
             {
-                _palette = new PaletteSet("VTARCH Block Studio v6.3", PaletteGuid)
+                _palette = new PaletteSet("VTARCH Block Studio v6.4", PaletteGuid)
                 {
                     Style = PaletteSetStyles.ShowAutoHideButton | PaletteSetStyles.ShowCloseButton | PaletteSetStyles.ShowPropertiesMenu,
                     MinimumSize = new Size(415, 620),

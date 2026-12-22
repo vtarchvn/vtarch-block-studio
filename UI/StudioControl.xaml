@@ -206,7 +206,7 @@
             </Grid.ColumnDefinitions>
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                 <Border Width="8" Height="8" CornerRadius="4" Background="{StaticResource AccentGold}" Margin="0,0,7,0"/>
-                <TextBlock Text="VTARCH BLOCK STUDIO v6.3" FontWeight="Bold" FontSize="13" Foreground="#F3F4F6"/>
+                <TextBlock Text="VTARCH BLOCK STUDIO v6.4" FontWeight="Bold" FontSize="13" Foreground="#F3F4F6"/>
             </StackPanel>
             <TextBlock Grid.Column="1" Text="0 Layer rác • Dynamic gốc" FontSize="10.5" Foreground="{StaticResource TextMuted}"/>
         </Grid>
@@ -926,9 +926,10 @@
                                     </Grid.ColumnDefinitions>
                                     <TextBlock Grid.Column="0" Text="Mẫu khung" Style="{StaticResource FieldLabel}"/>
                                     <ComboBox x:Name="NewLayTemplateBox" Grid.Column="1" SelectionChanged="NewLayTemplateBox_SelectionChanged">
-                                        <ComboBoxItem Content="Mẫu 1: Cột phải chuẩn TCVN (Attribute)" IsSelected="True"/>
-                                        <ComboBoxItem Content="Mẫu 2: Khung ngang tối giản VTARCH"/>
-                                        <ComboBoxItem Content="Mẫu 3: File Khung tên .DWG riêng"/>
+                                        <ComboBoxItem Content="Mẫu 1: Khung mẫu của tôi (Có sẵn)" IsSelected="True"/>
+                                        <ComboBoxItem Content="Mẫu 2: Cột phải TCVN (Attribute Arial)"/>
+                                        <ComboBoxItem Content="Mẫu 3: Khung ngang tối giản VTARCH"/>
+                                        <ComboBoxItem Content="Mẫu 4: Chọn file Khung .DWG riêng"/>
                                     </ComboBox>
                                     <Button x:Name="BtnBrowseTitleBlock" Grid.Column="3" Content="Chọn .dwg..." Style="{StaticResource SecondaryBtn}" Padding="7,3" Click="BtnBrowseTitleBlock_Click" ToolTip="Chọn file khung tên .dwg riêng"/>
                                 </Grid>
@@ -1065,7 +1066,7 @@
 
         <!-- STATUS BAR -->
         <Border Grid.Row="3" Background="#14171A" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="4" Padding="8,5" Margin="0,7,0,0">
-            <TextBlock x:Name="StatusText" Text="Sẵn sàng — VTARCH Block Studio v6.3 (3 Mẫu Khung tên chuẩn A3/A4, Attribute tự điền, Nạp .DWG riêng, In PDF đúng tỷ lệ)." FontSize="11" Foreground="#9CA3AF" TextTrimming="CharacterEllipsis"/>
+            <TextBlock x:Name="StatusText" Text="Sẵn sàng — VTARCH Block Studio v6.4 (Khung mẫu có sẵn, Font Arial chuẩn tiếng Việt, Đồng bộ 3 Bộ màu Studio trên Layout)." FontSize="11" Foreground="#9CA3AF" TextTrimming="CharacterEllipsis"/>
         </Border>
     </Grid>
 </UserControl>

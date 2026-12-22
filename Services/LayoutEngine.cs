@@ -12,7 +12,7 @@ namespace VTARCH.BlockStudio.Services
 {
     public static class LayoutEngine
     {
-        // templateMode: 0 = Khung cột phải chuẩn TCVN (Block có Attribute), 1 = Khung ngang tối giản VTARCH, 2 = File .DWG riêng
+        // templateMode: 0 = Khung mẫu của tôi (bundled VTARCH_KhungTen_Chuan.dwg), 1 = Khung cột phải chuẩn TCVN (Attribute), 2 = Khung ngang tối giản VTARCH, 3 = File .DWG riêng
         public static string CreateLayoutFromModelWindow(
             string sheetCode,
             string sheetTitle,
@@ -22,7 +22,8 @@ namespace VTARCH.BlockStudio.Services
             bool colorAccentMode = true,
             int templateMode = 0,
             string customDwgPath = null,
-            string clientName = "CHỦ ĐẦU TƯ")
+            string clientName = "CHỦ ĐẦU TƯ",
+            int themeIndex = 0)
         {
             var doc = Application.DocumentManager.MdiActiveDocument;
             if (doc == null) return "Chưa có bản vẽ đang mở.";
@@ -35,8 +36,20 @@ namespace VTARCH.BlockStudio.Services
             projectName = string.IsNullOrWhiteSpace(projectName) ? "CÔNG TRÌNH NHÀ Ở" : projectName.Trim().ToUpperInvariant();
             clientName = string.IsNullOrWhiteSpace(clientName) ? "CHỦ ĐẦU TƯ" : clientName.Trim().ToUpperInvariant();
 
-            if (templateMode == 2 && (string.IsNullOrWhiteSpace(customDwgPath) || !File.Exists(customDwgPath)))
+            string resolvedDwg = customDwgPath;
+            if (templateMode == 0)
+            {
+                resolvedDwg = FindBundledTitleBlockPath("VTARCH_KhungTen_Chuan");
+                if (string.IsNullOrWhiteSpace(resolvedDwg))
+                    templateMode = 1; // fallback to TCVN Attribute block if bundled DWG missing
+            }
+            else if (templateMode == 3 && (string.IsNullOrWhiteSpace(customDwgPath) || !File.Exists(customDwgPath)))
+            {
                 return "Chưa chọn file Khung tên .dwg hợp lệ — hãy bấm 'Chọn .dwg...' trước!";
+            }
+
+            // Synchronize layer colors, lineweights & transparency with the selected Studio Theme FIRST!
+            PlotEngine.NormalizePlotLayers(colorAccentMode, themeIndex);
 
             // 1. Ensure we are in Model Space to pick the floor plan window
             try
@@ -158,7 +171,7 @@ namespace VTARCH.BlockStudio.Services
                         EnsureLayerSimple(db, tr, "KT- Net Manh", Color.FromRgb(120, 116, 110), LineWeight.LineWeight009, plottable: true);
                         EnsureLayerSimple(db, tr, "KT- Ghi Chu", Color.FromRgb(25, 28, 34), LineWeight.LineWeight018, plottable: true);
 
-                        ObjectId textStyleId = GetVtarchTextStyleId(db, tr);
+                        ObjectId textStyleId = EnsureVtarchTextStyle(db, tr);
 
                         // Attribute values map for auto-filling
                         var attValues = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
@@ -185,17 +198,17 @@ namespace VTARCH.BlockStudio.Services
                         double innerX0 = mL, innerY0 = mB, innerX1 = paperW - mR, innerY1 = paperH - mT;
                         double vpX0, vpY0, vpX1, vpY1;
 
-                        if (templateMode == 2)
+                        if (templateMode == 0 || templateMode == 3)
                         {
-                            // Custom external .DWG title block
-                            InsertCustomDwgTitleBlock(db, tr, btr, customDwgPath, paperW, paperH, attValues);
-                            double rightReserve = isA4 ? 58.0 : 72.0;
+                            // Bundled user's title block (0) or external custom .DWG (3)
+                            InsertCustomDwgTitleBlock(db, tr, btr, resolvedDwg, paperW, paperH, attValues);
+                            double rightReserve = isA4 ? 58.0 : 76.0;
                             vpX0 = innerX0 + 3.0;
                             vpY0 = innerY0 + 3.0;
                             vpX1 = innerX1 - rightReserve;
                             vpY1 = innerY1 - 3.0;
                         }
-                        else if (templateMode == 1)
+                        else if (templateMode == 2)
                         {
                             // Horizontal Studio Title Bar (Bottom strip)
                             double tbH = isA4 ? 26.0 : 30.0;
@@ -207,7 +220,7 @@ namespace VTARCH.BlockStudio.Services
                         }
                         else
                         {
-                            // Default 0: Right-Column TCVN Title Block as reusable Attribute Block!
+                            // Mode 1: Right-Column TCVN Title Block as reusable Attribute Block!
                             double colW = isA4 ? 56.0 : 68.0;
                             InsertTcvnRightColumnBlock(db, tr, btr, paperW, paperH, mL, mR, mT, mB, colW, isA4, textStyleId, attValues);
                             vpX0 = innerX0 + 3.0;
@@ -253,10 +266,13 @@ namespace VTARCH.BlockStudio.Services
                 try { Application.SetSystemVariable("PSLTSCALE", 1); } catch { }
                 try { Application.SetSystemVariable("DIMASSOC", 2); } catch { }
                 try { Application.SetSystemVariable("WIPEOUTFRAME", 0); } catch { }
+                try { Application.SetSystemVariable("LWDISPLAY", 1); } catch { }
+                try { Application.SetSystemVariable("PLOTTRANSPARENCYOVERRIDE", 2); } catch { }
+                ed.Regen();
                 doc.SendStringToExecute("_.ZOOM _E ", true, false, false);
 
-                string tplLabel = templateMode == 0 ? "Khung cột phải TCVN" : (templateMode == 1 ? "Khung ngang Studio" : "Khung .DWG riêng");
-                return $"Đã tạo Layout [{layoutName}] ({paper} 1/{scaleDenom} • {tplLabel}, đã khóa Viewport)!{fitWarning}";
+                string tplLabel = templateMode == 0 ? "Khung mẫu của bạn" : (templateMode == 1 ? "Khung cột phải TCVN" : (templateMode == 2 ? "Khung ngang Studio" : "Khung .DWG riêng"));
+                return $"Đã tạo Layout [{layoutName}] ({paper} 1/{scaleDenom} • {tplLabel} • Màu #{themeIndex + 1})!{fitWarning}";
             }
             catch (Exception ex)
             {
@@ -279,6 +295,16 @@ namespace VTARCH.BlockStudio.Services
             if (bt.Has(blkName))
             {
                 blkId = bt[blkName];
+                // Upgrade any legacy block definition in this drawing to clean Arial Unicode VTARCH_TEXT
+                var existingDef = (BlockTableRecord)tr.GetObject(blkId, OpenMode.ForRead);
+                foreach (ObjectId eid in existingDef)
+                {
+                    if (eid.IsErased) continue;
+                    var e = tr.GetObject(eid, OpenMode.ForRead);
+                    if (e is DBText dt && dt.TextStyleId != textStyleId) { dt.UpgradeOpen(); dt.TextStyleId = textStyleId; }
+                    else if (e is MText mt && mt.TextStyleId != textStyleId) { mt.UpgradeOpen(); mt.TextStyleId = textStyleId; }
+                    else if (e is AttributeDefinition ad && ad.TextStyleId != textStyleId) { ad.UpgradeOpen(); ad.TextStyleId = textStyleId; }
+                }
             }
             else
             {
@@ -609,16 +635,51 @@ namespace VTARCH.BlockStudio.Services
             tr.AddNewlyCreatedDBObject(ltr, true);
         }
 
-        private static ObjectId GetVtarchTextStyleId(Database db, Transaction tr)
+        private static string FindBundledTitleBlockPath(string baseName)
         {
-            var tst = (TextStyleTable)tr.GetObject(db.TextStyleTableId, OpenMode.ForRead);
-            if (tst.Has("VTARCH_TEXT")) return tst["VTARCH_TEXT"];
-            return db.Textstyle;
+            string dllDir = Path.GetDirectoryName(typeof(LayoutEngine).Assembly.Location) ?? "";
+            string blocksDir = Path.GetDirectoryName(LibraryStore.StorePath) ?? "";
+            string[] candidates = new[]
+            {
+                Path.Combine(dllDir, "Templates", "TitleBlocks", baseName + ".dwg"),
+                Path.Combine(blocksDir, "Templates", "TitleBlocks", baseName + ".dwg"),
+                Path.Combine(dllDir, "..", "Templates", "TitleBlocks", baseName + ".dwg")
+            };
+            foreach (string c in candidates)
+            {
+                if (!string.IsNullOrEmpty(c) && File.Exists(c)) return c;
+            }
+            return null;
+        }
+
+        private static ObjectId EnsureVtarchTextStyle(Database db, Transaction tr)
+        {
+            var tst = (TextStyleTable)tr.GetObject(db.TextStyleTableId, OpenMode.ForWrite);
+            ObjectId id;
+            TextStyleTableRecord tstr;
+            if (tst.Has("VTARCH_TEXT"))
+            {
+                id = tst["VTARCH_TEXT"];
+                tstr = (TextStyleTableRecord)tr.GetObject(id, OpenMode.ForWrite);
+            }
+            else
+            {
+                tstr = new TextStyleTableRecord { Name = "VTARCH_TEXT" };
+                id = tst.Add(tstr);
+                tr.AddNewlyCreatedDBObject(tstr, true);
+            }
+            // Always guarantee clean TrueType Arial Unicode for Vietnamese accents!
+            tstr.FileName = "";
+            tstr.BigFontFileName = "";
+            tstr.Font = new Autodesk.AutoCAD.GraphicsInterface.FontDescriptor("Arial", false, false, 0, 0);
+            tstr.TextSize = 0.0;
+            tstr.XScale = 0.90;
+            return id;
         }
 
         private static void AddPaperRect(BlockTableRecord btr, Transaction tr, double x0, double y0, double x1, double y1, string layer, double width)
         {
-            var pl = new Polyline(4);
+            var pl = new Autodesk.AutoCAD.DatabaseServices.Polyline(4);
             pl.AddVertexAt(0, new Point2d(x0, y0), 0, width, width);
             pl.AddVertexAt(1, new Point2d(x1, y0), 0, width, width);
             pl.AddVertexAt(2, new Point2d(x1, y1), 0, width, width);
