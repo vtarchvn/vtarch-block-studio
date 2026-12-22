@@ -514,9 +514,51 @@ namespace VTARCH.BlockStudio.UI
             int themeIdx = PlotModeBox?.SelectedIndex ?? 0;
             bool colorAccent = themeIdx != 2;
             string paper = (PlotPaperBox?.SelectedIndex ?? 0) == 1 ? "A4" : "A3";
+            int scaleDenom = 0;
+            int.TryParse((PlotScaleBox?.SelectedItem as ComboBoxItem)?.Tag?.ToString(), out scaleDenom);
             string outDir = _customOutputDir;
             bool askSave = PlotAskSaveChk?.IsChecked == true;
-            RunCad(() => { PlotEngine.NormalizePlotLayers(colorAccent, themeIdx); return PlotEngine.QuickExportPdfWindow(colorAccent, paper, outDir, askSave); });
+            RunCad(() => { PlotEngine.NormalizePlotLayers(colorAccent, themeIdx); return PlotEngine.QuickExportPdfWindow(colorAccent, paper, outDir, askSave, scaleDenom); });
+        }
+
+        private void BtnCreateLayoutFromModel_Click(object sender, RoutedEventArgs e)
+        {
+            string code = (NewLayCodeBox?.Text ?? "KT-01").Trim();
+            string title = (NewLayTitleBox?.Text ?? "MẶT BẰNG KIẾN TRÚC").Trim();
+            string project = (NewLayProjectBox?.Text ?? "CÔNG TRÌNH NHÀ Ở").Trim();
+            int scaleDenom = 100;
+            int.TryParse((NewLayScaleBox?.SelectedItem as ComboBoxItem)?.Tag?.ToString(), out scaleDenom);
+            if (scaleDenom <= 0) scaleDenom = 100;
+            string paper = (NewLayPaperBox?.SelectedIndex ?? 0) == 1 ? "A4" : "A3";
+            int themeIdx = PlotModeBox?.SelectedIndex ?? 0;
+            bool colorAccent = themeIdx != 2;
+
+            RunCad(
+                () => LayoutEngine.CreateLayoutFromModelWindow(code, title, project, scaleDenom, paper, colorAccent),
+                () =>
+                {
+                    RefreshLayoutList();
+                    // Auto-increment KT-01 -> KT-02 for fast sheet creation
+                    if (NewLayCodeBox != null)
+                    {
+                        var m = System.Text.RegularExpressions.Regex.Match(code, @"^(.*?)(\d+)$");
+                        if (m.Success && int.TryParse(m.Groups[2].Value, out int n))
+                            NewLayCodeBox.Text = m.Groups[1].Value + (n + 1).ToString("D" + m.Groups[2].Value.Length);
+                    }
+                });
+        }
+
+        private void BtnSetViewportScale_Click(object sender, RoutedEventArgs e)
+        {
+            int scaleDenom = 100;
+            int.TryParse((NewLayScaleBox?.SelectedItem as ComboBoxItem)?.Tag?.ToString(), out scaleDenom);
+            if (scaleDenom <= 0) scaleDenom = 100;
+            RunCad(() => LayoutEngine.SetSelectedViewportScale(scaleDenom));
+        }
+
+        private void BtnToggleViewportLock_Click(object sender, RoutedEventArgs e)
+        {
+            RunCad(() => LayoutEngine.ToggleSelectedViewportLock());
         }
 
         private void BtnQuickExportImage_Click(object sender, RoutedEventArgs e)

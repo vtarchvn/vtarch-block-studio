@@ -255,7 +255,7 @@ namespace VTARCH.BlockStudio.Services
             return $"Đã chuẩn hóa {updated} layer nét in ({modeLabel}) & bật xem nét trực tiếp!";
         }
 
-        public static string QuickExportPdfWindow(bool colorAccentMode, string paper = "A3", string customFolder = null, bool askSave = false)
+        public static string QuickExportPdfWindow(bool colorAccentMode, string paper = "A3", string customFolder = null, bool askSave = false, int scaleDenom = 0)
         {
             var doc = Application.DocumentManager.MdiActiveDocument;
             if (doc == null) return "Chưa có bản vẽ đang mở.";
@@ -294,9 +294,22 @@ namespace VTARCH.BlockStudio.Services
                 ? Path.GetFileNameWithoutExtension(dwgPath)
                 : "VTARCH_Drawing";
             string tag = colorAccentMode ? "CDT" : "KT";
-            string defaultName = $"{baseName}_{paper}_{tag}_{DateTime.Now:HHmmss}.pdf";
+            string scaleTag = scaleDenom > 0 ? $"1-{scaleDenom}" : "FIT";
+            string defaultName = $"{baseName}_{paper}_{scaleTag}_{tag}_{DateTime.Now:HHmmss}.pdf";
             string pdfPath = ResolveFinalOutputPath(dir, defaultName, "PDF Document (*.pdf)|*.pdf", ".pdf", askSave);
             if (string.IsNullOrEmpty(pdfPath)) return "Đã hủy chọn nơi lưu PDF.";
+            string fitWarning = "";
+            if (scaleDenom > 0)
+            {
+                bool isA4Paper = string.Equals(paper, "A4", StringComparison.OrdinalIgnoreCase);
+                double pW = isA4Paper ? 297.0 : 420.0;
+                double pH = isA4Paper ? 210.0 : 297.0;
+                double wMm = Math.Abs(pt2Wcs.X - pt1Wcs.X) / scaleDenom;
+                double hMm = Math.Abs(pt2Wcs.Y - pt1Wcs.Y) / scaleDenom;
+                double maxSide = Math.Max(wMm, hMm), minSide = Math.Min(wMm, hMm);
+                if (maxSide > pW || minSide > pH)
+                    fitWarning = $" (Chú ý: vùng quét ở 1/{scaleDenom} lớn hơn khổ {paper}, có thể bị cắt mép)";
+            }
 
             // Ensure background plot is OFF temporarily so single-sheet plot completes synchronously & cleanly
             object oldBgPlot = Application.GetSystemVariable("BACKGROUNDPLOT");
@@ -347,8 +360,17 @@ namespace VTARCH.BlockStudio.Services
 
                     psv.SetPlotWindowArea(ps, new Extents2d(minX, minY, maxX, maxY));
                     psv.SetPlotType(ps, Autodesk.AutoCAD.DatabaseServices.PlotType.Window);
-                    psv.SetUseStandardScale(ps, true);
-                    psv.SetStdScaleType(ps, StdScaleType.ScaleToFit);
+                    if (scaleDenom > 0)
+                    {
+                        psv.SetPlotPaperUnits(ps, PlotPaperUnit.Millimeters);
+                        psv.SetUseStandardScale(ps, false);
+                        psv.SetCustomPrintScale(ps, new CustomScale(1.0, scaleDenom));
+                    }
+                    else
+                    {
+                        psv.SetUseStandardScale(ps, true);
+                        psv.SetStdScaleType(ps, StdScaleType.ScaleToFit);
+                    }
                     psv.SetPlotCentered(ps, true);
 
                     bool isLandscape = (maxX - minX) >= (maxY - minY);
@@ -397,7 +419,8 @@ namespace VTARCH.BlockStudio.Services
                 if (File.Exists(pdfPath))
                 {
                     try { Process.Start(new ProcessStartInfo(pdfPath) { UseShellExecute = true }); } catch { }
-                    return "Đã xuất & mở PDF: " + Path.GetFileName(pdfPath);
+                    string scInfo = scaleDenom > 0 ? $" (Chuẩn 1/{scaleDenom})" : " (Fit)";
+                    return $"Đã xuất & mở PDF{scInfo}: {Path.GetFileName(pdfPath)}{fitWarning}";
                 }
                 return "Không tạo được file PDF (kiểm tra máy in DWG To PDF.pc3).";
             }

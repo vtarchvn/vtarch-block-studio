@@ -59,13 +59,13 @@ namespace VTARCH.BlockStudio.Services
                 p2Src.Items.Add(row2);
                 tab.Panels.Add(p2);
 
-                // Panel 3: Xuất bản vẽ (In nhanh PDF + Xuất Ảnh 4K + INPRO Layout)
-                var p3Src = new RibbonPanelSource { Title = "Xuất bản vẽ" };
+                // Panel 3: Xuất bản vẽ (Tạo Layout A3 + In nhanh PDF + Xuất Ảnh 4K + INPRO)
+                var p3Src = new RibbonPanelSource { Title = "Layout & Xuất file" };
                 var p3 = new RibbonPanel { Source = p3Src };
+                p3Src.Items.Add(MakeButton("Tạo Layout\nA3 1/100", "VTLAYOUT", true, "A3", Color.FromRgb(168, 85, 247)));
                 p3Src.Items.Add(MakeButton("In nhanh\nPDF A3", "VTPLOT", true, "PDF", Color.FromRgb(239, 68, 68)));
                 p3Src.Items.Add(MakeButton("Xuất Ảnh\n4K Nét", "VTIMG", true, "IMG", Color.FromRgb(16, 185, 129)));
                 p3Src.Items.Add(MakeButton("In gộp\nLayout", "INPRO", true, "LAY", Color.FromRgb(245, 158, 11)));
-                p3Src.Items.Add(MakeButton("Chuẩn nét\nIn A3", "VTPLOTSET", true, "LW", Color.FromRgb(56, 189, 248)));
                 tab.Panels.Add(p3);
 
                 ribbon.Tabs.Add(tab);

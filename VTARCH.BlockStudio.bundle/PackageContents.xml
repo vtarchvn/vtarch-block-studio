@@ -2,17 +2,17 @@
 <ApplicationPackage SchemaVersion="1.0"
                     AutodeskProduct="AutoCAD"
                     Name="VTARCH Block Studio"
-                    Description="VTARCH Block Studio v6.1 (Bo 13 Layer chuan + Text/DimStyle + ByLayer + 3 Bo mau Studio + Tuy chinh noi luu PDF/Anh 4K-8K + INPRO)"
-                    AppVersion="6.1.0"
+                    Description="VTARCH Block Studio v6.2 (Tao Layout A3 1-Click + In PDF dung ty le 1/50-1/200 + Bo 13 Layer chuan + Text/DimStyle + 3 Bo mau Studio + Xuat Anh 4K-8K)"
+                    AppVersion="6.2.0"
                     Author="VTARCH"
                     ProductCode="{7E4C87D0-16BE-42D7-D8FF-360E4BDE7123}">
   <CompanyDetails Name="VTARCH" />
   <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R25.0" SeriesMax="R26.9" />
-  <Components Description="VTARCH Block Studio v6.1 .NET 8 Plugin">
+  <Components Description="VTARCH Block Studio v6.2 .NET 8 Plugin">
     <ComponentEntry AppName="VTARCH.BlockStudio"
-                    Version="6.1.0"
-                    ModuleName="./Contents/VTARCH.BlockStudio.v61.dll"
-                    AppDescription="VTARCH Block Studio v6.1 Architectural Drafting, Layers, Styles &amp; Quick PDF/Image Suite"
+                    Version="6.2.0"
+                    ModuleName="./Contents/VTARCH.BlockStudio.v62.dll"
+                    AppDescription="VTARCH Block Studio v6.2 Architectural Drafting, 1-Click Layout A3, Exact Scale PDF &amp; 4K-8K Image Suite"
                     LoadOnAutoCADStartup="True">
       <Commands GroupName="VTARCH_STUDIO">
         <Command Local="VTSTUDIO" Global="VTSTUDIO" />
@@ -24,6 +24,9 @@
         <Command Local="VTLAYERS" Global="VTLAYERS" />
         <Command Local="VTLAYON" Global="VTLAYON" />
         <Command Local="VTSTYLE" Global="VTSTYLE" />
+        <Command Local="VTLAYOUT" Global="VTLAYOUT" />
+        <Command Local="VTVPSCALE" Global="VTVPSCALE" />
+        <Command Local="VTVPLOCK" Global="VTVPLOCK" />
         <Command Local="VTFLIPLR" Global="VTFLIPLR" />
         <Command Local="VTFLIPIO" Global="VTFLIPIO" />
         <Command Local="VTBASEPT" Global="VTBASEPT" />

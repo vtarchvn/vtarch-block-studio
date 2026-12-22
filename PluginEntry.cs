@@ -75,7 +75,7 @@ namespace VTARCH.BlockStudio
 
             var doc = Application.DocumentManager.MdiActiveDocument;
             if (doc != null)
-                doc.Editor.WriteMessage("\n[VTARCH Block Studio v6.1] Da san sang (Layer chuan + Text/DimStyle + Tuy chinh noi luu PDF/Anh 4K-8K)! Go VTSTUDIO.\n");
+                doc.Editor.WriteMessage("\n[VTARCH Block Studio v6.2] Da san sang (Tao Layout A3 1-Click + In PDF dung ty le + Layer & DimStyle chuan)! Go VTSTUDIO.\n");
         }
 
         private static void OnRibbonItemInitialized(object sender, RibbonItemEventArgs e)
@@ -96,7 +96,7 @@ namespace VTARCH.BlockStudio
             RibbonBuilder.EnsureRibbonTab();
             if (_palette == null)
             {
-                _palette = new PaletteSet("VTARCH Block Studio v6.1", PaletteGuid)
+                _palette = new PaletteSet("VTARCH Block Studio v6.2", PaletteGuid)
                 {
                     Style = PaletteSetStyles.ShowAutoHideButton | PaletteSetStyles.ShowCloseButton | PaletteSetStyles.ShowPropertiesMenu,
                     MinimumSize = new Size(415, 620),
@@ -226,6 +226,27 @@ namespace VTARCH.BlockStudio
         public static void AllLayersOnCmd()
         {
             string msg = StandardEngine.ToggleLayerGroup("ALL_ON");
+            Application.DocumentManager.MdiActiveDocument?.Editor.WriteMessage("\n[VTARCH] " + msg + "\n");
+        }
+
+        [CommandMethod("VTLAYOUT")]
+        public static void CreateLayoutCmd()
+        {
+            string msg = LayoutEngine.CreateLayoutFromModelWindow("KT-01", "MẶT BẰNG KIẾN TRÚC", "CÔNG TRÌNH NHÀ Ở", 100, "A3", true);
+            Application.DocumentManager.MdiActiveDocument?.Editor.WriteMessage("\n[VTARCH] " + msg + "\n");
+        }
+
+        [CommandMethod("VTVPSCALE")]
+        public static void SetViewportScaleCmd()
+        {
+            string msg = LayoutEngine.SetSelectedViewportScale(100);
+            Application.DocumentManager.MdiActiveDocument?.Editor.WriteMessage("\n[VTARCH] " + msg + "\n");
+        }
+
+        [CommandMethod("VTVPLOCK")]
+        public static void ToggleViewportLockCmd()
+        {
+            string msg = LayoutEngine.ToggleSelectedViewportLock();
             Application.DocumentManager.MdiActiveDocument?.Editor.WriteMessage("\n[VTARCH] " + msg + "\n");
         }
     }

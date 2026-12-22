@@ -206,7 +206,7 @@
             </Grid.ColumnDefinitions>
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                 <Border Width="8" Height="8" CornerRadius="4" Background="{StaticResource AccentGold}" Margin="0,0,7,0"/>
-                <TextBlock Text="VTARCH BLOCK STUDIO v6.1" FontWeight="Bold" FontSize="13" Foreground="#F3F4F6"/>
+                <TextBlock Text="VTARCH BLOCK STUDIO v6.2" FontWeight="Bold" FontSize="13" Foreground="#F3F4F6"/>
             </StackPanel>
             <TextBlock Grid.Column="1" Text="0 Layer rác • Dynamic gốc" FontSize="10.5" Foreground="{StaticResource TextMuted}"/>
         </Grid>
@@ -819,15 +819,26 @@
                                 <Grid Margin="0,0,0,6">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="6"/>
-                                        <ColumnDefinition Width="68"/>
+                                        <ColumnDefinition Width="5"/>
+                                        <ColumnDefinition Width="72"/>
+                                        <ColumnDefinition Width="5"/>
+                                        <ColumnDefinition Width="54"/>
                                     </Grid.ColumnDefinitions>
                                     <ComboBox x:Name="PlotModeBox" Grid.Column="0">
-                                        <ComboBoxItem Content="Bộ 1: Đen Than – Vàng Đồng (Sang trọng)" IsSelected="True"/>
-                                        <ComboBoxItem Content="Bộ 2: Xanh Navy – Xám Hiện Đại"/>
-                                        <ComboBoxItem Content="Bộ 3: Đen – Xám Kỹ Thuật Sắc Nét"/>
+                                        <ComboBoxItem Content="Bộ 1: Đen Than – Vàng Đồng" IsSelected="True"/>
+                                        <ComboBoxItem Content="Bộ 2: Xanh Navy – Xám"/>
+                                        <ComboBoxItem Content="Bộ 3: Đen – Xám Kỹ Thuật"/>
                                     </ComboBox>
-                                    <ComboBox x:Name="PlotPaperBox" Grid.Column="2">
+                                    <ComboBox x:Name="PlotScaleBox" Grid.Column="2" ToolTip="Tỷ lệ in PDF">
+                                        <ComboBoxItem Content="Fit" Tag="0" IsSelected="True"/>
+                                        <ComboBoxItem Content="1/50" Tag="50"/>
+                                        <ComboBoxItem Content="1/75" Tag="75"/>
+                                        <ComboBoxItem Content="1/100" Tag="100"/>
+                                        <ComboBoxItem Content="1/125" Tag="125"/>
+                                        <ComboBoxItem Content="1/150" Tag="150"/>
+                                        <ComboBoxItem Content="1/200" Tag="200"/>
+                                    </ComboBox>
+                                    <ComboBox x:Name="PlotPaperBox" Grid.Column="4">
                                         <ComboBoxItem Content="A3" IsSelected="True"/>
                                         <ComboBoxItem Content="A4"/>
                                     </ComboBox>
@@ -874,6 +885,64 @@
                                     <Button Grid.Column="7" Content="↺" Style="{StaticResource SecondaryBtn}" Padding="6,3" Click="BtnResetOutputDir_Click" ToolTip="Quay về mặc định (cùng thư mục DWG)"/>
                                 </Grid>
                                 <CheckBox x:Name="PlotAskSaveChk" Content="Hỏi nơi lưu &amp; tên file mỗi lần xuất (Save As)" IsChecked="False" FontSize="11" Checked="PlotAskSaveChk_Changed" Unchecked="PlotAskSaveChk_Changed"/>
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock Text="TẠO LAYOUT A3 CHUẨN TỶ LỆ (MODEL → LAYOUT 1 CLICK)" Style="{StaticResource SectionLabel}"/>
+                        <Border Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="6" Padding="8">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,5">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="52"/>
+                                        <ColumnDefinition Width="72"/>
+                                        <ColumnDefinition Width="6"/>
+                                        <ColumnDefinition Width="36"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="6"/>
+                                        <ColumnDefinition Width="54"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Ký hiệu" Style="{StaticResource FieldLabel}"/>
+                                    <TextBox x:Name="NewLayCodeBox" Grid.Column="1" Text="KT-01"/>
+                                    <TextBlock Grid.Column="3" Text="Tỷ lệ" Style="{StaticResource FieldLabel}"/>
+                                    <ComboBox x:Name="NewLayScaleBox" Grid.Column="4">
+                                        <ComboBoxItem Content="1/50" Tag="50"/>
+                                        <ComboBoxItem Content="1/75" Tag="75"/>
+                                        <ComboBoxItem Content="1/100" Tag="100" IsSelected="True"/>
+                                        <ComboBoxItem Content="1/125" Tag="125"/>
+                                        <ComboBoxItem Content="1/150" Tag="150"/>
+                                        <ComboBoxItem Content="1/200" Tag="200"/>
+                                    </ComboBox>
+                                    <ComboBox x:Name="NewLayPaperBox" Grid.Column="6">
+                                        <ComboBoxItem Content="A3" IsSelected="True"/>
+                                        <ComboBoxItem Content="A4"/>
+                                    </ComboBox>
+                                </Grid>
+                                <Grid Margin="0,0,0,5">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="68"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Tên bản vẽ" Style="{StaticResource FieldLabel}"/>
+                                    <TextBox x:Name="NewLayTitleBox" Grid.Column="1" Text="MẶT BẰNG TẦNG 1"/>
+                                </Grid>
+                                <Grid Margin="0,0,0,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="68"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Công trình" Style="{StaticResource FieldLabel}"/>
+                                    <TextBox x:Name="NewLayProjectBox" Grid.Column="1" Text="NHÀ PHỐ HIỆN ĐẠI"/>
+                                </Grid>
+                                <Button Content="Tạo Layout + Khung tên từ vùng chọn (VTLAYOUT)" Style="{StaticResource PrimaryBtn}" Margin="0,0,0,5" Click="BtnCreateLayoutFromModel_Click"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="6"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Button Grid.Column="0" Content="Đổi tỷ lệ Viewport" Style="{StaticResource SecondaryBtn}" Click="BtnSetViewportScale_Click"/>
+                                    <Button Grid.Column="2" Content="Khóa / Mở Viewport" Style="{StaticResource SecondaryBtn}" Click="BtnToggleViewportLock_Click"/>
+                                </Grid>
                             </StackPanel>
                         </Border>
 
@@ -976,7 +1045,7 @@
 
         <!-- STATUS BAR -->
         <Border Grid.Row="3" Background="#14171A" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="4" Padding="8,5" Margin="0,7,0,0">
-            <TextBlock x:Name="StatusText" Text="Sẵn sàng — VTARCH Block Studio v6.1 (Layer chuẩn, Text/DimStyle, 3 Bộ màu Studio, Tùy chỉnh nơi lưu PDF/Ảnh)." FontSize="11" Foreground="#9CA3AF" TextTrimming="CharacterEllipsis"/>
+            <TextBlock x:Name="StatusText" Text="Sẵn sàng — VTARCH Block Studio v6.2 (Layout A3 1-Click, In PDF đúng tỷ lệ 1/50–1/200, Layer &amp; DimStyle chuẩn)." FontSize="11" Foreground="#9CA3AF" TextTrimming="CharacterEllipsis"/>
         </Border>
     </Grid>
 </UserControl>
