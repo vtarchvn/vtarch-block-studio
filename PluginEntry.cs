@@ -75,7 +75,7 @@ namespace VTARCH.BlockStudio
 
             var doc = Application.DocumentManager.MdiActiveDocument;
             if (doc != null)
-                doc.Editor.WriteMessage("\n[VTARCH Block Studio v6.4] Da san sang (Khung mau co san + Font Arial Unicode + Dong bo mau Layout & In PDF)! Go VTSTUDIO.\n");
+                doc.Editor.WriteMessage("\n[VTARCH Block Studio v6.5] Da san sang (Xuat SketchUp sach Z=0 + Xep tang + Auto-3D .rb + Layout A3 + PDF dung ty le)! Go VTSTUDIO.\n");
         }
 
         private static void OnRibbonItemInitialized(object sender, RibbonItemEventArgs e)
@@ -96,7 +96,7 @@ namespace VTARCH.BlockStudio
             RibbonBuilder.EnsureRibbonTab();
             if (_palette == null)
             {
-                _palette = new PaletteSet("VTARCH Block Studio v6.4", PaletteGuid)
+                _palette = new PaletteSet("VTARCH Block Studio v6.5", PaletteGuid)
                 {
                     Style = PaletteSetStyles.ShowAutoHideButton | PaletteSetStyles.ShowCloseButton | PaletteSetStyles.ShowPropertiesMenu,
                     MinimumSize = new Size(415, 620),
@@ -247,6 +247,24 @@ namespace VTARCH.BlockStudio
         public static void ToggleViewportLockCmd()
         {
             string msg = LayoutEngine.ToggleSelectedViewportLock();
+            Application.DocumentManager.MdiActiveDocument?.Editor.WriteMessage("\n[VTARCH] " + msg + "\n");
+        }
+
+        [CommandMethod("VTSU")]
+        public static void ExportSketchUpSingleCmd()
+        {
+            string msg = SketchUpEngine.ExportSingleFloorToSketchUp(
+                includeFurniture: false, includeAxes: true, generateRuby3D: true, wallHeightMm: 3600,
+                customFolder: PlotEngine.LoadCustomOutputFolder(), askSave: PlotEngine.LoadAskEveryTime());
+            Application.DocumentManager.MdiActiveDocument?.Editor.WriteMessage("\n[VTARCH] " + msg + "\n");
+        }
+
+        [CommandMethod("VTSU_STACK")]
+        public static void ExportSketchUpStackCmd()
+        {
+            string msg = SketchUpEngine.ExportMultiFloorStackToSketchUp(
+                includeFurniture: false, includeAxes: true, generateRuby3D: true, defaultHeightMm: 3600,
+                customFolder: PlotEngine.LoadCustomOutputFolder(), askSave: PlotEngine.LoadAskEveryTime());
             Application.DocumentManager.MdiActiveDocument?.Editor.WriteMessage("\n[VTARCH] " + msg + "\n");
         }
     }

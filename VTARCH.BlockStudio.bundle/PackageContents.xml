@@ -2,17 +2,17 @@
 <ApplicationPackage SchemaVersion="1.0"
                     AutodeskProduct="AutoCAD"
                     Name="VTARCH Block Studio"
-                    Description="VTARCH Block Studio v6.4 (Khung mau co san + Font Arial Unicode + Dong bo mau Layout &amp; In PDF + 4 Mau Khung ten A3/A4)"
-                    AppVersion="6.4.0"
+                    Description="VTARCH Block Studio v6.5 (Xuat SketchUp sach Z=0 + Xep tang + Auto-3D .rb + 4 Mau Khung ten A3/A4 + In PDF dung ty le + Layer &amp; DimStyle)"
+                    AppVersion="6.5.0"
                     Author="VTARCH"
                     ProductCode="{7E4C87D0-16BE-42D7-D8FF-360E4BDE7123}">
   <CompanyDetails Name="VTARCH" />
   <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R25.0" SeriesMax="R26.9" />
-  <Components Description="VTARCH Block Studio v6.4 .NET 8 Plugin">
+  <Components Description="VTARCH Block Studio v6.5 .NET 8 Plugin">
     <ComponentEntry AppName="VTARCH.BlockStudio"
-                    Version="6.4.0"
-                    ModuleName="./Contents/VTARCH.BlockStudio.v64.dll"
-                    AppDescription="VTARCH Block Studio v6.4 Architectural Drafting, Bundled Title Block, Layout Theme Sync &amp; Exact Scale PDF Suite"
+                    Version="6.5.0"
+                    ModuleName="./Contents/VTARCH.BlockStudio.v65.dll"
+                    AppDescription="VTARCH Block Studio v6.5 Architectural Drafting, SketchUp 3D Export, Layout A3 &amp; Exact Scale PDF Suite"
                     LoadOnAutoCADStartup="True">
       <Commands GroupName="VTARCH_STUDIO">
         <Command Local="VTSTUDIO" Global="VTSTUDIO" />
@@ -27,6 +27,8 @@
         <Command Local="VTLAYOUT" Global="VTLAYOUT" />
         <Command Local="VTVPSCALE" Global="VTVPSCALE" />
         <Command Local="VTVPLOCK" Global="VTVPLOCK" />
+        <Command Local="VTSU" Global="VTSU" />
+        <Command Local="VTSU_STACK" Global="VTSU_STACK" />
         <Command Local="VTFLIPLR" Global="VTFLIPLR" />
         <Command Local="VTFLIPIO" Global="VTFLIPIO" />
         <Command Local="VTBASEPT" Global="VTBASEPT" />

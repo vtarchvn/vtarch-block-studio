@@ -1,4 +1,4 @@
-# VTARCH Block Studio (v6.4)
+# VTARCH Block Studio (v6.5)
 
 Plugin **.NET 8 WPF Dark-Mode** chuyên dụng cho **Autodesk AutoCAD / AutoCAD Architecture 2025 – 2026** do **VTARCH** (`vtarchvn`) phát triển — tối ưu tốc độ vẽ kiến trúc, khởi tạo bộ Layer & Dim/TextStyle chuẩn trong 1 click, đo diện tích, chuẩn hóa nét màu Studio và xuất PDF/Ảnh 4K–8K trực tiếp trong AutoCAD.
 
@@ -15,7 +15,7 @@ Plugin **.NET 8 WPF Dark-Mode** chuyên dụng cho **Autodesk AutoCAD / AutoCAD 
 
 ---
 
-## Tính năng nổi bật (v6.4)
+## Tính năng nổi bật (v6.5)
 
 ### 1. Bộ Layer chuẩn VTARCH, TextStyle/DimStyle & Chuẩn hóa ByLayer (MỚI ở v6.0)
 - **Tạo đủ 13 Layer chuẩn VTARCH trong 1 Click (`VTLAYERS`)**: tự tạo đúng tên (`KT- Net Cat`, `KT- Cot`, `KT-Cua`, `KT - Noi That`, `KT - Truc`, `KT- Dim`, `KT- Hatch`, `KT- Net Khuat`...), tự nạp đường nét trục (`ACAD_ISO04W100`) & nét đứt (`DASHED2`), áp sẵn **1 trong 3 Bộ màu Studio TrueColor**.
@@ -53,13 +53,19 @@ Plugin **.NET 8 WPF Dark-Mode** chuyên dụng cho **Autodesk AutoCAD / AutoCAD 
   3. **Bộ 3 — Đen – Xám Kỹ Thuật Sắc Nét** *(Đơn sắc phân cấp đậm–nhạt)*
 - **In gộp nhiều Layout (`INPRO`)**, đánh số tự động (`SETKTSEQ`), reset tên (`RESETPRO`).
 
+### 6. Xuất sang SketchUp 3D siêu sạch, Xếp tầng & Auto-3D (`VTSU`, `VTSU_STACK` — MỚI ở v6.5)
+- **Xuất 1 tầng sạch (`VTSU`)**: tự động lọc sạch `Dim / Text / Hatch / Wipeout` (tùy chọn giữ/bỏ Nội thất & Tim trục), **Flatten `Z = 0`**, **dời về gốc `(0, 0, 0)`** chống giật camera, gom sẵn vào **5–6 Tag 3D** (`01_TUONG`, `02_COT`, `03_CUA`, `04_THANG_NETTHAY`, `05_TRUC`, `06_NOITHAT`) và lưu định dạng **AutoCAD 2018 DWG** tương thích mọi bản SketchUp.
+- **Xếp chồng nhiều tầng tự động (`VTSU_STACK`)**: chọn lần lượt từng tầng + click 1 điểm giao trục chuẩn + nhập chiều cao tầng (`3600 / 3400 / 3300 mm`) → tự xếp thẳng tắp mọi tầng theo trục `X–Y` ở đúng cao độ `Z` với Tag riêng từng tầng (`T1_...`, `T2_...`, `T3_...`).
+- **Kèm Script dựng khối 3D tự động (`.rb`)**: chạy 1 dòng `load "..."` trong Ruby Console của SketchUp để tự Import `mm`, tự đóng mặt (**Auto-Face**) và tự **Push/Pull tường & cột** lên đúng chiều cao tầng!
+
 ---
 
 ## Danh sách lệnh nhanh trong AutoCAD
 
 | Lệnh | Chức năng |
 |---|---|
-| `VTSTUDIO` | Mở bảng điều khiển **VTARCH Block Studio v6.4** |
+| `VTSTUDIO` | Mở bảng điều khiển **VTARCH Block Studio v6.5** |
+| `VTSU` / `VTSU_STACK` | Xuất mặt bằng siêu sạch `Z=0` (1 tầng / Xếp chồng nhiều tầng) sang SketchUp + Script 3D `.rb` |
 | `VTLAYOUT` | Tạo nhanh Layout A3 + Khung tên + Viewport chuẩn tỷ lệ đã khóa từ vùng chọn Model |
 | `VTVPSCALE` / `VTVPLOCK` | Đổi tỷ lệ chuẩn & Khóa / Mở khóa Viewport bên Layout |
 | `VTLAYERS` | Tạo đủ 13 Layer chuẩn VTARCH (1 click) |

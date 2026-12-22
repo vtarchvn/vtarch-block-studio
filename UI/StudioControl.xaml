@@ -206,7 +206,7 @@
             </Grid.ColumnDefinitions>
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                 <Border Width="8" Height="8" CornerRadius="4" Background="{StaticResource AccentGold}" Margin="0,0,7,0"/>
-                <TextBlock Text="VTARCH BLOCK STUDIO v6.4" FontWeight="Bold" FontSize="13" Foreground="#F3F4F6"/>
+                <TextBlock Text="VTARCH BLOCK STUDIO v6.5" FontWeight="Bold" FontSize="13" Foreground="#F3F4F6"/>
             </StackPanel>
             <TextBlock Grid.Column="1" Text="0 Layer rác • Dynamic gốc" FontSize="10.5" Foreground="{StaticResource TextMuted}"/>
         </Grid>
@@ -888,6 +888,37 @@
                             </StackPanel>
                         </Border>
 
+                        <TextBlock Text="XUẤT QUA SKETCHUP 3D (SẠCH Z=0 • XẾP TẦNG • AUTO-3D)" Style="{StaticResource SectionLabel}"/>
+                        <Border Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="6" Padding="8">
+                            <StackPanel>
+                                <WrapPanel Margin="0,0,0,4">
+                                    <CheckBox x:Name="SuIncludeFurnChk" Content="Giữ Nội thất 2D" IsChecked="False" FontSize="11"/>
+                                    <CheckBox x:Name="SuIncludeAxesChk" Content="Giữ Tim trục" IsChecked="True" FontSize="11"/>
+                                    <CheckBox x:Name="SuRuby3dChk" Content="Kèm Script dựng 3D (.rb)" IsChecked="True" FontSize="11"/>
+                                </WrapPanel>
+                                <Grid Margin="0,0,0,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="6"/>
+                                        <ColumnDefinition Width="68"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Cao tường 3D (mm):" Style="{StaticResource FieldLabel}"/>
+                                    <TextBox x:Name="SuWallHeightBox" Grid.Column="2" Text="3600"/>
+                                    <TextBlock Grid.Column="3" Text=" (Gốc 0,0 • DWG 2018)" FontSize="10.5" Foreground="{StaticResource TextMuted}"/>
+                                </Grid>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="6"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Button Grid.Column="0" Content="Xuất 1 tầng → SketchUp" Style="{StaticResource PrimaryBtn}" Click="BtnExportSketchUpSingle_Click"/>
+                                    <Button Grid.Column="2" Content="Xếp nhiều tầng → SU" Style="{StaticResource PrimaryBtn}" Click="BtnExportSketchUpStack_Click"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
                         <TextBlock Text="TẠO LAYOUT A3 CHUẨN TỶ LỆ (MODEL → LAYOUT 1 CLICK)" Style="{StaticResource SectionLabel}"/>
                         <Border Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="6" Padding="8">
                             <StackPanel>
@@ -1066,7 +1097,7 @@
 
         <!-- STATUS BAR -->
         <Border Grid.Row="3" Background="#14171A" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="4" Padding="8,5" Margin="0,7,0,0">
-            <TextBlock x:Name="StatusText" Text="Sẵn sàng — VTARCH Block Studio v6.4 (Khung mẫu có sẵn, Font Arial chuẩn tiếng Việt, Đồng bộ 3 Bộ màu Studio trên Layout)." FontSize="11" Foreground="#9CA3AF" TextTrimming="CharacterEllipsis"/>
+            <TextBlock x:Name="StatusText" Text="Sẵn sàng — VTARCH Block Studio v6.5 (Xuất SketchUp sạch Z=0 &amp; Xếp tầng 3D, Layout A3 4 mẫu khung, In PDF đúng tỷ lệ)." FontSize="11" Foreground="#9CA3AF" TextTrimming="CharacterEllipsis"/>
         </Border>
     </Grid>
 </UserControl>

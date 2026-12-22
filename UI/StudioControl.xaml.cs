@@ -593,6 +593,28 @@ namespace VTARCH.BlockStudio.UI
             RunCad(() => LayoutEngine.ToggleSelectedViewportLock());
         }
 
+        private void BtnExportSketchUpSingle_Click(object sender, RoutedEventArgs e)
+        {
+            bool incFurn = SuIncludeFurnChk?.IsChecked == true;
+            bool incAxes = SuIncludeAxesChk?.IsChecked != false;
+            bool genRb = SuRuby3dChk?.IsChecked != false;
+            double wallH = ParseDouble(SuWallHeightBox?.Text, 3600, 1000, 12000);
+            string outDir = _customOutputDir;
+            bool askSave = PlotAskSaveChk?.IsChecked == true;
+            RunCad(() => SketchUpEngine.ExportSingleFloorToSketchUp(incFurn, incAxes, genRb, wallH, outDir, askSave));
+        }
+
+        private void BtnExportSketchUpStack_Click(object sender, RoutedEventArgs e)
+        {
+            bool incFurn = SuIncludeFurnChk?.IsChecked == true;
+            bool incAxes = SuIncludeAxesChk?.IsChecked != false;
+            bool genRb = SuRuby3dChk?.IsChecked != false;
+            double wallH = ParseDouble(SuWallHeightBox?.Text, 3600, 1000, 12000);
+            string outDir = _customOutputDir;
+            bool askSave = PlotAskSaveChk?.IsChecked == true;
+            RunCad(() => SketchUpEngine.ExportMultiFloorStackToSketchUp(incFurn, incAxes, genRb, wallH, outDir, askSave));
+        }
+
         private void BtnQuickExportImage_Click(object sender, RoutedEventArgs e)
         {
             int themeIdx = PlotModeBox?.SelectedIndex ?? 0;
