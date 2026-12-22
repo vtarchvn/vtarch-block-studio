@@ -75,7 +75,7 @@ namespace VTARCH.BlockStudio
 
             var doc = Application.DocumentManager.MdiActiveDocument;
             if (doc != null)
-                doc.Editor.WriteMessage("\n[VTARCH Block Studio v6.5] Da san sang (Xuat SketchUp sach Z=0 + Xep tang + Auto-3D .rb + Layout A3 + PDF dung ty le)! Go VTSTUDIO.\n");
+                doc.Editor.WriteMessage("\n[VTARCH Block Studio v6.6] Da san sang (Xuat SketchUp 1-Click kem plugin .rbz + Xep tang 3D + Layout A3 + PDF dung ty le)! Go VTSTUDIO.\n");
         }
 
         private static void OnRibbonItemInitialized(object sender, RibbonItemEventArgs e)
@@ -96,7 +96,7 @@ namespace VTARCH.BlockStudio
             RibbonBuilder.EnsureRibbonTab();
             if (_palette == null)
             {
-                _palette = new PaletteSet("VTARCH Block Studio v6.5", PaletteGuid)
+                _palette = new PaletteSet("VTARCH Block Studio v6.6", PaletteGuid)
                 {
                     Style = PaletteSetStyles.ShowAutoHideButton | PaletteSetStyles.ShowCloseButton | PaletteSetStyles.ShowPropertiesMenu,
                     MinimumSize = new Size(415, 620),

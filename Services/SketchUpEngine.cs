@@ -250,12 +250,24 @@ namespace VTARCH.BlockStudio.Services
                 }
 
                 string rbInfo = "";
+                string pointerTarget = outDwgPath;
                 if (generateRuby3D)
                 {
                     string rbPath = Path.ChangeExtension(outDwgPath, ".rb");
                     WriteSketchUpRubyScript(rbPath, outDwgPath, floors);
-                    rbInfo = $" + Script 3D ({Path.GetFileName(rbPath)})";
+                    pointerTarget = rbPath;
+                    rbInfo = $" + Auto-3D ({Path.GetFileName(rbPath)})";
+                    try { System.Windows.Clipboard.SetText($"load \"{rbPath.Replace("\\", "/")}\""); } catch { }
                 }
+
+                // Write pointer file for VTARCH SketchUp .rbz 1-Click Import button!
+                try
+                {
+                    string ptrDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "VTARCH");
+                    Directory.CreateDirectory(ptrDir);
+                    File.WriteAllText(Path.Combine(ptrDir, "last_sketchup_export.txt"), pointerTarget, new UTF8Encoding(false));
+                }
+                catch { }
 
                 // Open folder highlighting exported DWG
                 try
@@ -265,7 +277,7 @@ namespace VTARCH.BlockStudio.Services
                 catch { }
 
                 string stackInfo = floors.Count > 1 ? $"{floors.Count} tầng xếp chồng" : "1 tầng";
-                return $"Đã xuất SketchUp ({stackInfo}, {totalCloned} nét sạch Z=0 về gốc 0,0): {Path.GetFileName(outDwgPath)}{rbInfo}!";
+                return $"Đã xuất SketchUp ({stackInfo}, {totalCloned} nét sạch): {Path.GetFileName(outDwgPath)}{rbInfo} — Sang SketchUp bấm nút VTARCH CAD → 3D là xong!";
             }
             catch (Exception ex)
             {
