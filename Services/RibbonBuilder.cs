@@ -28,11 +28,12 @@ namespace VTARCH.BlockStudio.Services
 
                 var tab = new RibbonTab { Title = "VTARCH", Id = TabId };
 
-                // Panel 1: Block Studio
+                // Panel 1: Block Studio + AI MCP
                 var p1Src = new RibbonPanelSource { Title = "Block Studio" };
                 var p1 = new RibbonPanel { Source = p1Src };
 
                 p1Src.Items.Add(MakeButton("VTARCH\nBlock Studio", "VTSTUDIO", true, "VT", Color.FromRgb(180, 160, 125)));
+                p1Src.Items.Add(MakeButton("Bật / Tắt\nAI MCP", "VTMCP", true, "AI", Color.FromRgb(16, 185, 129)));
 
                 var row1 = new RibbonRowPanel();
                 row1.Items.Add(MakeButton("Lật Trái/Phải", "VTFLIPLR", false, "↔", Color.FromRgb(148, 163, 184)));

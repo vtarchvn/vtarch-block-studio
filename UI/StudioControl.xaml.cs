@@ -38,6 +38,7 @@ namespace VTARCH.BlockStudio.UI
                 _isLoaded = true;
                 RefreshPresets();
                 LoadPlotOutputUi();
+                RefreshMcpStatusUi();
                 RedrawPreview();
             };
         }
@@ -613,6 +614,77 @@ namespace VTARCH.BlockStudio.UI
             string outDir = _customOutputDir;
             bool askSave = PlotAskSaveChk?.IsChecked == true;
             RunCad(() => SketchUpEngine.ExportMultiFloorStackToSketchUp(incFurn, incAxes, genRb, wallH, outDir, askSave));
+        }
+
+        // =====================================================================
+        // AI MCP 1-CLICK CONTROL (ANTIGRAVITY / CLAUDE DESKTOP)
+        // =====================================================================
+        private void RefreshMcpStatusUi()
+        {
+            if (McpStatusText == null) return;
+            var st = McpControlEngine.GetStatus();
+            _suppressUpdate = true;
+            try
+            {
+                if (McpReadOnlyChk != null) McpReadOnlyChk.IsChecked = st.ReadOnly;
+                if (st.Enabled)
+                {
+                    McpStatusText.Text = st.ReadOnly ? "● AI MCP: ĐANG BẬT (Chỉ đọc)" : "● AI MCP: ĐANG BẬT (Sẵn sàng vẽ)";
+                    McpStatusText.Foreground = new SolidColorBrush(st.ReadOnly ? Color.FromRgb(245, 158, 11) : Color.FromRgb(16, 185, 129));
+                }
+                else
+                {
+                    McpStatusText.Text = "● AI MCP: ĐANG TẮT";
+                    McpStatusText.Foreground = new SolidColorBrush(Color.FromRgb(239, 68, 68));
+                }
+            }
+            finally { _suppressUpdate = false; }
+        }
+
+        private void BtnMcpEnable_Click(object sender, RoutedEventArgs e)
+        {
+            string msg = McpControlEngine.SetMcpState(true, McpReadOnlyChk?.IsChecked == true);
+            RefreshMcpStatusUi();
+            SetStatus(msg);
+        }
+
+        private void BtnMcpDisable_Click(object sender, RoutedEventArgs e)
+        {
+            string msg = McpControlEngine.SetMcpState(false, McpReadOnlyChk?.IsChecked == true);
+            RefreshMcpStatusUi();
+            SetStatus(msg);
+        }
+
+        private void BtnMcpRefresh_Click(object sender, RoutedEventArgs e)
+        {
+            RefreshMcpStatusUi();
+            SetStatus("Đã làm mới trạng thái AI MCP.");
+        }
+
+        private void McpReadOnlyChk_Changed(object sender, RoutedEventArgs e)
+        {
+            if (_suppressUpdate) return;
+            var st = McpControlEngine.GetStatus();
+            if (st.Enabled)
+            {
+                string msg = McpControlEngine.SetMcpState(true, McpReadOnlyChk?.IsChecked == true);
+                RefreshMcpStatusUi();
+                SetStatus(msg);
+            }
+        }
+
+        private void BtnMcpConfigAgy_Click(object sender, RoutedEventArgs e)
+        {
+            string msg = McpControlEngine.ConfigureAiClient(isAntigravity: true);
+            RefreshMcpStatusUi();
+            SetStatus(msg);
+        }
+
+        private void BtnMcpConfigClaude_Click(object sender, RoutedEventArgs e)
+        {
+            string msg = McpControlEngine.ConfigureAiClient(isAntigravity: false);
+            RefreshMcpStatusUi();
+            SetStatus(msg);
         }
 
         private void BtnQuickExportImage_Click(object sender, RoutedEventArgs e)

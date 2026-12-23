@@ -206,7 +206,7 @@
             </Grid.ColumnDefinitions>
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                 <Border Width="8" Height="8" CornerRadius="4" Background="{StaticResource AccentGold}" Margin="0,0,7,0"/>
-                <TextBlock Text="VTARCH BLOCK STUDIO v6.7" FontWeight="Bold" FontSize="13" Foreground="#F3F4F6"/>
+                <TextBlock Text="VTARCH BLOCK STUDIO v7.0" FontWeight="Bold" FontSize="13" Foreground="#F3F4F6"/>
             </StackPanel>
             <TextBlock Grid.Column="1" Text="0 Layer rác • Dynamic gốc" FontSize="10.5" Foreground="{StaticResource TextMuted}"/>
         </Grid>
@@ -813,6 +813,41 @@
             <TabItem Header="In &amp; Tiện ích">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,4,2,0">
                     <StackPanel>
+                        <TextBlock Text="AI MCP — KẾT NỐI ANTIGRAVITY / CLAUDE VẼ TRỰC TIẾP (RTK BRIDGE)" Style="{StaticResource SectionLabel}"/>
+                        <Border Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="6" Padding="8">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock x:Name="McpStatusText" Grid.Column="0" Text="● Đang kiểm tra trạng thái AI MCP..." FontWeight="SemiBold" FontSize="11.5" Foreground="#9CA3AF"/>
+                                    <CheckBox x:Name="McpReadOnlyChk" Grid.Column="1" Content="Chỉ đọc" Margin="6,0,0,0" FontSize="11" Checked="McpReadOnlyChk_Changed" Unchecked="McpReadOnlyChk_Changed" ToolTip="Bật chế độ chỉ đọc: AI chỉ xem &amp; soát lỗi, không sửa bản vẽ"/>
+                                </Grid>
+                                <Grid Margin="0,0,0,5">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="5"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="5"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Button Grid.Column="0" Content="Bật AI MCP" Style="{StaticResource PrimaryBtn}" Click="BtnMcpEnable_Click"/>
+                                    <Button Grid.Column="2" Content="Tắt AI MCP" Style="{StaticResource SecondaryBtn}" Click="BtnMcpDisable_Click"/>
+                                    <Button Grid.Column="4" Content="↻" Style="{StaticResource SecondaryBtn}" Padding="8,4" Click="BtnMcpRefresh_Click" ToolTip="Cập nhật trạng thái AI MCP"/>
+                                </Grid>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="5"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Button Grid.Column="0" Content="Cài vào Antigravity (1-Click)" Style="{StaticResource SecondaryBtn}" Click="BtnMcpConfigAgy_Click"/>
+                                    <Button Grid.Column="2" Content="Cài vào Claude Desktop" Style="{StaticResource SecondaryBtn}" Click="BtnMcpConfigClaude_Click"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
                         <TextBlock Text="IN NHANH PDF &amp; XUẤT ẢNH SIÊU NÉT (4K / 5K / 8K)" Style="{StaticResource SectionLabel}"/>
                         <Border Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="6" Padding="8">
                             <StackPanel>
@@ -1097,7 +1132,7 @@
 
         <!-- STATUS BAR -->
         <Border Grid.Row="3" Background="#14171A" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="4" Padding="8,5" Margin="0,7,0,0">
-            <TextBlock x:Name="StatusText" Text="Sẵn sàng — VTARCH Block Studio v6.7 (Xuất SketchUp chống mất nét tường AEC_WALL &amp; hết chồng Dynamic Block + .rbz)." FontSize="11" Foreground="#9CA3AF" TextTrimming="CharacterEllipsis"/>
+            <TextBlock x:Name="StatusText" Text="Sẵn sàng — VTARCH Block Studio v7.0 All-in-One (AI MCP 1-Click, SketchUp .rbz, Layout A3, PDF đúng tỷ lệ, Layer &amp; DimStyle)." FontSize="11" Foreground="#9CA3AF" TextTrimming="CharacterEllipsis"/>
         </Border>
     </Grid>
 </UserControl>

@@ -75,7 +75,7 @@ namespace VTARCH.BlockStudio
 
             var doc = Application.DocumentManager.MdiActiveDocument;
             if (doc != null)
-                doc.Editor.WriteMessage("\n[VTARCH Block Studio v6.7] Da san sang (Xuat SketchUp 1-Click: tu explode AEC_WALL & Dynamic Block chong mat net + .rbz)! Go VTSTUDIO.\n");
+                doc.Editor.WriteMessage("\n[VTARCH Block Studio v7.0 All-in-One] Da san sang (AI MCP 1-Click + SketchUp .rbz + Layout A3 + PDF dung ty le)! Go VTSTUDIO hoac VTMCP.\n");
         }
 
         private static void OnRibbonItemInitialized(object sender, RibbonItemEventArgs e)
@@ -96,7 +96,7 @@ namespace VTARCH.BlockStudio
             RibbonBuilder.EnsureRibbonTab();
             if (_palette == null)
             {
-                _palette = new PaletteSet("VTARCH Block Studio v6.7", PaletteGuid)
+                _palette = new PaletteSet("VTARCH Block Studio v7.0", PaletteGuid)
                 {
                     Style = PaletteSetStyles.ShowAutoHideButton | PaletteSetStyles.ShowCloseButton | PaletteSetStyles.ShowPropertiesMenu,
                     MinimumSize = new Size(415, 620),
@@ -266,6 +266,21 @@ namespace VTARCH.BlockStudio
                 includeFurniture: false, includeAxes: true, generateRuby3D: true, defaultHeightMm: 3600,
                 customFolder: PlotEngine.LoadCustomOutputFolder(), askSave: PlotEngine.LoadAskEveryTime());
             Application.DocumentManager.MdiActiveDocument?.Editor.WriteMessage("\n[VTARCH] " + msg + "\n");
+        }
+
+        [CommandMethod("VTMCP")]
+        public static void ToggleMcpCmd()
+        {
+            var st = McpControlEngine.GetStatus();
+            string msg = McpControlEngine.SetMcpState(!st.Enabled, st.ReadOnly);
+            Application.DocumentManager.MdiActiveDocument?.Editor.WriteMessage("\n[VTARCH AI MCP] " + msg + "\n");
+        }
+
+        [CommandMethod("VTMCP_AGY")]
+        public static void ConfigMcpAgyCmd()
+        {
+            string msg = McpControlEngine.ConfigureAiClient(isAntigravity: true);
+            Application.DocumentManager.MdiActiveDocument?.Editor.WriteMessage("\n[VTARCH AI MCP] " + msg + "\n");
         }
     }
 }

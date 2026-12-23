@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tạo bởi VTARCH MCP OneClick. Thư mục bundle này sẽ được gỡ tự động khi gỡ cài đặt VTARCH MCP OneClick. -->
+<ApplicationPackage SchemaVersion="1.0" AutodeskProduct="AutoCAD" ProductType="Application"
+    Name="RTK MCP Bridge" Description="VTARCH MCP OneClick - Claude to AutoCAD bridge" AppVersion="1.2.0"
+    Author="RTK" ProductCode="{2E7A9C41-5B3D-4F68-A1C2-7D90B4E3F615}" UpgradeCode="{9B13E5D2-0C47-4A8E-B6F1-3E2D7C58A904}">
+  <CompanyDetails Name="RTK" />
+  <Components Description="net48">
+    <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R24.0" SeriesMax="R24.3" />
+    <ComponentEntry AppName="RTKMcpBridge" Version="1.2.0" ModuleName="./Contents/net48/RTK.AcadBridge.dll"
+        AppDescription="RTK MCP Bridge (net48)" LoadOnAutoCADStartup="True" />
+  </Components>
+  <Components Description="net8">
+    <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R25.0" SeriesMax="R25.1" />
+    <ComponentEntry AppName="RTKMcpBridge" Version="1.2.0" ModuleName="./Contents/net8/RTK.AcadBridge.dll"
+        AppDescription="RTK MCP Bridge (net8)" LoadOnAutoCADStartup="True" />
+  </Components>
+  <Components Description="net10">
+    <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R26.0" SeriesMax="R26.9" />
+    <ComponentEntry AppName="RTKMcpBridge" Version="1.2.0" ModuleName="./Contents/net10/RTK.AcadBridge.dll"
+        AppDescription="RTK MCP Bridge (net10)" LoadOnAutoCADStartup="True" />
+  </Components>
+</ApplicationPackage>
